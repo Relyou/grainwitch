@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://5qw5i4gggesj"]
+
+[node name="bag_ui" type="Control" unique_id=1437049700]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=437501928]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.9990001
+anchor_bottom = 1.006
+offset_right = 0.15185547
+offset_bottom = 0.11199951
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1150419919]
+layout_mode = 2
+
+[node name="BagSlotContainer" type="GridContainer" parent="PanelContainer/VBoxContainer" unique_id=1883816759]
+layout_mode = 2
+
+[node name="HotBorContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=976897924]
+layout_mode = 2

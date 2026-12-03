@@ -1,0 +1,37 @@
+# ══════════ Godot 引擎 ══════════
+# 引擎缓存
+.godot/
+
+# 导出产物
+/export/
+/android/
+*.translation
+
+# 导出配置（可能含签名密钥路径）
+export_presets.cfg
+
+# 部分插件
+/addons/godot_ai/
+/addons/.godot_ai_update/
+
+# ══════════ 临时文件 ══════════
+# 编辑器崩溃/保存中断留下的
+*.tmp
+*.bak
+*~
+# 项目内的临时目录
+temp/
+
+# ══════════ 系统 / 编辑器 ══════════
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# ══════════ 以下为提交目录 ══════════
+# *.import      导入设置，必须入库
+# *.uid         资源 UID，必须入库
+# addons/       插件，必须入库
+# docs/         文档和 xlsx 源表，必须入库
