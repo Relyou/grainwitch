@@ -19,6 +19,7 @@ var anim_map := {
 	Vector2(-1, -1): "_up_left"
 }
 
+@warning_ignore("unused_signal")
 signal transition_requested(new_state_name: String)
 
 

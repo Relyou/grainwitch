@@ -1,0 +1,545 @@
+{
+  "passed": true,
+  "accepted_at": "2026-11-09T09:30:55.552879+00:00",
+  "upstream_revision": "a84159688af3ca37a4be05a0d422b94451b2e24e",
+  "scope": "b2-simulations: 13 native effects, local macOS acceptance; Linux Godot 4.3 is recorded by PR CI.",
+  "environment": {
+    "cpu": "Apple M4 Pro",
+    "display": "headless",
+    "godot": "4.7.2-stable (official)",
+    "os": "macOS"
+  },
+  "verification": {
+    "config": "tests/pixelfx/batches/b2-simulations.json",
+    "reference_cases": [
+      "tools/pixelfx/reference_batch.mjs",
+      "tests/pixelfx/test_batch_parity.gd",
+      "tests/pixelfx/batches/b2-simulations.json"
+    ]
+  },
+  "parity": {
+    "cases": 2166,
+    "byte_exact": 2066,
+    "default_tolerance": {
+      "max_channel_error": 1,
+      "changed_bytes": 20
+    },
+    "audited_exceptions": {
+      "meteor-cycle-56": {
+        "max_channel_error": 1,
+        "changed_bytes": 28,
+        "sum_error": 28,
+        "pixel_rect": [
+          -50,
+          -5,
+          5,
+          5
+        ],
+        "reason": "Layered smoke/fire blending differs by one RGB quantization step; all alpha bytes and occupied pixels are identical."
+      },
+      "geyser-cycle-102": {
+        "max_channel_error": 2,
+        "changed_bytes": 24,
+        "sum_error": 25,
+        "pixel_rect": [
+          -8,
+          -106,
+          15,
+          18
+        ],
+        "reason": "Water mist/billow blend quantization differs by at most two RGB steps; all alpha bytes and occupied pixels are identical."
+      },
+      "geyser-dark-2.55": {
+        "max_channel_error": 1,
+        "changed_bytes": 33,
+        "sum_error": 33,
+        "pixel_rect": [
+          -33,
+          -110,
+          46,
+          106
+        ],
+        "reason": "Water mist/billow blend quantization differs by at most two RGB steps; all alpha bytes and occupied pixels are identical."
+      },
+      "wave_crash-dark-1.6320000000000001": {
+        "max_channel_error": 1,
+        "changed_bytes": 52,
+        "sum_error": 52,
+        "pixel_rect": [
+          5,
+          -23,
+          35,
+          20
+        ],
+        "reason": "Translucent foam/mist blending differs by one RGB quantization step; all alpha bytes and occupied pixels are identical."
+      }
+    }
+  },
+  "runtime_checks": 300,
+  "catalog_checks": 392,
+  "editor_checks": 211,
+  "replay_soak": {
+    "batches": [
+      {
+        "cache": {
+          "bytes": 0,
+          "entries": 0,
+          "evictions": 0,
+          "hits": 0,
+          "limit_bytes": 33554432,
+          "misses": 0
+        },
+        "objects": 1609.0,
+        "static_bytes": 32289255
+      },
+      {
+        "cache": {
+          "bytes": 0,
+          "entries": 0,
+          "evictions": 0,
+          "hits": 0,
+          "limit_bytes": 33554432,
+          "misses": 0
+        },
+        "objects": 1609.0,
+        "static_bytes": 32290711
+      }
+    ],
+    "failures": [],
+    "replays": 208,
+    "seeds_per_effect": 8,
+    "wall_seconds": 14.861766
+  },
+  "native_visual": {
+    "reviewed": true,
+    "effect_ids": [
+      "fire/flame-pillar",
+      "fire/meteor",
+      "projectiles/homing-missile",
+      "ice/ice-shatter",
+      "ice/ice-spikes",
+      "ice/icicle-fall",
+      "ice/snowflake-burst",
+      "water/geyser",
+      "water/wave-crash",
+      "holy/feather-burst",
+      "holy/heal-aoe",
+      "holy/holy-pillar",
+      "holy/smite"
+    ],
+    "frames": 3220,
+    "fps": 30,
+    "seconds": 107.333333,
+    "size": [
+      1120,
+      740
+    ],
+    "movie": "builds/pixelfx/b2-simulations-native.mp4",
+    "movie_sha256": "f0130699ea717b7d45653020d75c5551e6befc7471f92aa5996f0078593fcc4d",
+    "poster": "docs/images/b2-simulations-effects.png",
+    "poster_sha256": "92b5ff2094a4f51c0e7aa56ba6d8be9ba6143e5178a38daf575e45b353ccbe0d",
+    "coverage": [
+      "all effects",
+      "dark/light backgrounds",
+      "mirroring",
+      "complete lifecycles and loop seams",
+      "front/back occlusion"
+    ],
+    "limitation": "Fixed-frame native recording is visual evidence, not a real-time FPS guarantee.",
+    "normal_speed_review": {
+      "playback_rate": 1,
+      "ended": true,
+      "seconds": 107.333333,
+      "error": null
+    },
+    "parameter_extremes": {
+      "reviewed": true,
+      "movie": "builds/pixelfx/b2-simulations-extremes.mp4",
+      "movie_sha256": "b079c7ad5b216d5fcbe34b1ee531413ae0dd61470a1fc81f123815d79b5229da",
+      "frames": 1610,
+      "fps": 30,
+      "seconds": 53.666667,
+      "coverage": [
+        "all numeric parameter maxima",
+        "light=3",
+        "seed=-923"
+      ],
+      "contact_sheet": "builds/pixelfx/b2-simulations-extremes-sheet.png"
+    }
+  },
+  "source_sha256": {
+    "addons/pixelfx/core/color.gd": "c9773dd443079bcf5bd39d40dda02fe1b3a613691fb4cc36f66773857e689b16",
+    "addons/pixelfx/core/ease.gd": "507d0cce2236ce2fee048083ebf60f650ce037194c70b3a39982073b1360d891",
+    "addons/pixelfx/core/effect.gd": "98090aeea315163f6f3c9cf5fb513fdca758f7c0c61b1edc25d857ee7439984c",
+    "addons/pixelfx/core/frame.gd": "1659a4e0587ffef17a8cd35dc6ae5f9748911768033631c85bd849c228da22df",
+    "addons/pixelfx/core/fx.gd": "ccf7e7bb3a3555eb2c46bbd16a02def556003abe76dc20ff52945d08864ff7a6",
+    "addons/pixelfx/core/math.gd": "00524f23d3aa817649046810dcbdb95171629848922c8621ff696a2009ba918e",
+    "addons/pixelfx/core/painter.gd": "9074278708f14ae9d9b3a5f953ad4babb449a427275f89f4f27616170b8a02d9",
+    "addons/pixelfx/core/particles.gd": "18fdbce282c9bd81ad95338b75c3e5e726117be6d866f74341ce225e709d94a6",
+    "addons/pixelfx/core/sim.gd": "b655a4d62109e2102180b29aca6affeb4e759d9e05c3c89de042abcccc0a0fe4",
+    "addons/pixelfx/editor/catalog.gd": "a01da996f907f11418f65ab2ebc9aff725596fd87a9637f1edf48ddb39a15c39",
+    "addons/pixelfx/editor/plugin.gd": "27898700ee4db2929e1f4e2234e5590737ac842d39c098a16fa49a48f02cf82c",
+    "addons/pixelfx/editor/preview_dock.gd": "c13ac52e1926a6f9f67b91574cbb3386bd148292104ab578c9145729b5ee5597",
+    "addons/pixelfx/effects/analytic_helpers.gd": "75e038cb052eb62f5a7f664c74196ee60892cd207b19dac5b9868a64a1550b21",
+    "addons/pixelfx/effects/b2_helpers.gd": "c4a1fbaaba1c337b3a42b0f660a6b2abc31aa5df4cbbdd3d8f80ba12ba26437d",
+    "addons/pixelfx/effects/explosions/small_explosion.gd": "0b86f8d0a27414828d602a855bf6eb8ad0088ced24e8590179e0df8fbef87761",
+    "addons/pixelfx/effects/fire/b2_common.gd": "90ffd02c1924a8a159145653d0f41e165a783d3a82bb0843b42cb5d8a55f3a04",
+    "addons/pixelfx/effects/fire/b2_sim_common.gd": "8c44d88f78d1b8d5fc6cfb433f9abbd22d2b65e758ee46462a1bf2048710f110",
+    "addons/pixelfx/effects/fire/brazier.gd": "e72d58a5564337199712f0458c1c229f6a6be18a55e904c224335a08e4f8254d",
+    "addons/pixelfx/effects/fire/campfire.gd": "220a8bc4cde0be45c6a5a8c531d15d4a2d79feaa536554a691767f6178879cd9",
+    "addons/pixelfx/effects/fire/candle.gd": "594357da52d66fb467a15d008282f36885272f3c437e14c89444cdadb71b6385",
+    "addons/pixelfx/effects/fire/fire_breath.gd": "b72244e091464765b66ee35f2e4b21b8998a2fbb64b96b2695b4fae405b9830f",
+    "addons/pixelfx/effects/fire/fire_tornado.gd": "479acb63024407d399204e252d9773d76e0762f23d3becba529958d98b1ee508",
+    "addons/pixelfx/effects/fire/flame_pillar.gd": "dd65c54935bd3374a96a7a6b69f162acbe3ecb6b3b59caf7a8948a4b3f432e38",
+    "addons/pixelfx/effects/fire/flamethrower.gd": "be355263af59c1c0bb24020c9ffc8f7cae9c2625aef65bf8b03779bc79f64742",
+    "addons/pixelfx/effects/fire/meteor.gd": "97cc933b7af42ab22bd035e91dda3c72a31e50660a79bb1bd8438f41759b33b8",
+    "addons/pixelfx/effects/fire/spirit_flame.gd": "7f7fb8dfb075c9d998165bfcd541723cdb99262fe2218f23fdf2df2c69691e15",
+    "addons/pixelfx/effects/fire/torch.gd": "8fb2541cf87a4b6e770e4460e9dfa80a3a22ca7781a328713cf62b732ce49678",
+    "addons/pixelfx/effects/fire_common.gd": "42ec0841cfdae64b13642300c133d484dd31a68e79cfe90d304b3fde48027d32",
+    "addons/pixelfx/effects/fireball.gd": "f593439ddc37098ba15bfd7651d28bbce2b655d894850fe529bcf21752e366b9",
+    "addons/pixelfx/effects/holy/feather_burst.gd": "68f06a81e617e4850d64ca5a8b989ad306743d16c349107b769690282649f4e6",
+    "addons/pixelfx/effects/holy/heal_aoe.gd": "33111f4d3818554c11448e56bd7b72ffe251ffabf71e6b1066cea0493ffb440d",
+    "addons/pixelfx/effects/holy/holy_common.gd": "f01ec93c7bf6e10dfbcc5df2ff8d7070f59f82546a12dbf3be6e49f893c23e60",
+    "addons/pixelfx/effects/holy/holy_pillar.gd": "7fedf6051147b6a1590a6fa365a15c6044f511319c9e3053530fd8e823a9e8c5",
+    "addons/pixelfx/effects/holy/smite.gd": "f1662a8d007939c19a86134430222bc13c83fc3acfb529623cbe9ebdd3d15503",
+    "addons/pixelfx/effects/ice/blizzard_vortex.gd": "ed35a2d54fcda8963557f5988dcb4fd955c3697c41a74d468e48aa74f764b2b3",
+    "addons/pixelfx/effects/ice/frost_breath.gd": "bd26faf7ffdf2c71265a37e063157ec2199591779a7bd4db0c6c02eed38b942a",
+    "addons/pixelfx/effects/ice/ice_common.gd": "67d471845b592d546b79e8b5d717f294355fb263eb74cf06bda917b84b30ac6a",
+    "addons/pixelfx/effects/ice/ice_crystal.gd": "05801f088938e908444352c2ec6b279f08265ebf4c4ba8b840b406534120457c",
+    "addons/pixelfx/effects/ice/ice_shatter.gd": "b2f241dd4bdaceecf7b3817f38aee63544153072878785442f57ecb2b9215c5a",
+    "addons/pixelfx/effects/ice/ice_spikes.gd": "21ef4ec4536d776691336bad0a628bdfad90c37b7b4b272b6b6dd63806eb231f",
+    "addons/pixelfx/effects/ice/icicle_fall.gd": "71e8e10e2fff59e84beaac13a50bc5f5d535cc55be45d59a9d30296631dcce5e",
+    "addons/pixelfx/effects/ice/snowflake_burst.gd": "64e84f6a20d4bde638c03121a267acfea8af701364ee98a3219ade3441d77968",
+    "addons/pixelfx/effects/ice_lance.gd": "65b962f3146dc1e21ba2a879dd73ff79856350bf781540cccdcb674c30cd1763",
+    "addons/pixelfx/effects/impacts/hit_spark.gd": "456f5232eaf2be3d546ecc961f744f3b9892baba6e10cec5e89a5ce12d1e9371",
+    "addons/pixelfx/effects/laser_bolt.gd": "86bf2ffdad0b00c8ea380010520faeddcfdb14e7f5f68050c05f00e978ed7e68",
+    "addons/pixelfx/effects/native_bridge.gd": "decc112e5d944d9e2065017a6fb04d012028f97bea600a2658846d4b0da5a37a",
+    "addons/pixelfx/effects/projectiles/arrow.gd": "f3a053265fb39b5265886ea8382c097596796a892344ac973fc70398fd037e89",
+    "addons/pixelfx/effects/projectiles/b2_common.gd": "02f086317a028a28df46277a95f6e7f3307af8aed14632e1385161533f1dc8a5",
+    "addons/pixelfx/effects/projectiles/b2_sim_common.gd": "356b16687b982b1e2fd1f9beeeb6be03597a50a1f1c5021918c3b33b9fdf8721",
+    "addons/pixelfx/effects/projectiles/bullet_tracer.gd": "d35d0ab4277447b2b268915b7055c69fb1d3d77a9fd78906a558ad89f308508a",
+    "addons/pixelfx/effects/projectiles/cannonball.gd": "85d275315402010487c41f0e7557ec70322b79cae8537e8d8aacd0cb80416b7b",
+    "addons/pixelfx/effects/projectiles/energy_disc.gd": "46c5b374b2b19f74aefbed7091d0624168dd9d99f8198b2de984f13df94f6d00",
+    "addons/pixelfx/effects/projectiles/flare.gd": "f64b42e75c8b3363f82b22d0378d0c83505407065ea4b97726de8d96f22517f2",
+    "addons/pixelfx/effects/projectiles/homing_missile.gd": "9081de5cfd49d95fb58f1fe28a82bbb24c27922291fdf0e8639e2aac195c6ff5",
+    "addons/pixelfx/effects/projectiles/magic_missile.gd": "ba5fd284d1ad11cad5c3b3026b848f0829eea66132cd4548a95d2a1d5774626c",
+    "addons/pixelfx/effects/projectiles/muzzle_pistol.gd": "3d98202e2914921caef74143f17eeafd2b097d7d2062aa8ac10a27864f396290",
+    "addons/pixelfx/effects/projectiles/muzzle_shotgun.gd": "f0ac1c22fc637eac5e4bc8364f8b9022fca1794649d6d4536b37e46a0a31744f",
+    "addons/pixelfx/effects/projectiles/muzzle_smg.gd": "6444da2fa425af7970262d0cf728c9bd2de94f2eb26712fe207c7f6016771fd4",
+    "addons/pixelfx/effects/projectiles/plasma_shot.gd": "aced9af2dd13ff373cc878e6b3613bef95693f58be7b7eb9f3fc90daf6c6c2d6",
+    "addons/pixelfx/effects/projectiles/projectiles_common.gd": "e8aa7e25ef581abc66ffcef2b40818a90270408ed7f6d0ad3a64f385a4811344",
+    "addons/pixelfx/effects/projectiles/rocket.gd": "372f2b38f6a77fb1e089b74e77c7d0140edce651a966fbdc6084d3643cf50751",
+    "addons/pixelfx/effects/ripples.gd": "14d5ad4b998058c22c53a7a8099590cd939dafe170ba551e3cd96eecec62f6d1",
+    "addons/pixelfx/effects/simulation_bridge.gd": "8ef57f0272c4ae3e9a8cd89d20930ddb403bb95b19228dbbdd9cfbc2bcaedf1b",
+    "addons/pixelfx/effects/spawn/poof.gd": "847371f58245f9f7fee3d23a2d413db56bf628bb36e00e7dd113612f799d6838",
+    "addons/pixelfx/effects/sunburst.gd": "19ae91bc4ba54fb2c6e2ba72043ff9eb501098878da88f7ea68ede6e60f2ab91",
+    "addons/pixelfx/effects/water/b2_common.gd": "3484e2504fe8937ab4bcad9ffdc89b2e9d3d3d8d26d8d2e1cbcdb3123542d2eb",
+    "addons/pixelfx/effects/water/b2_elements_common.gd": "a40fad47353b0003bb5f8c0309325ae28ba3079ee9b388073324f5a20a2c3c66",
+    "addons/pixelfx/effects/water/bubbles.gd": "2e5f62d72f03787b589be072ae522432881142adf7431bebdad5625999e0e900",
+    "addons/pixelfx/effects/water/drip.gd": "7402d54cdd29308a996d7f5cd4319e3fcb1da10668419727890770b5deb7e4fe",
+    "addons/pixelfx/effects/water/fountain.gd": "8ecb533a0fe6f409f8def6bc3352ae098c925c9a4054798c074a627ada07efe9",
+    "addons/pixelfx/effects/water/geyser.gd": "f519d19770ba867efcf1b6975249f3476854ad8a5dfa2df3ce715b525fe8dd1c",
+    "addons/pixelfx/effects/water/rain_splash.gd": "905e25325c0a14e64bf537bc63831313228b2e23b8f8cff1a67b0fe4c784fd3e",
+    "addons/pixelfx/effects/water/splash.gd": "59d5b251d074fcaf1a78b72e7cd1067fa1bab527294d833b069470f4cd54f94a",
+    "addons/pixelfx/effects/water/water_common.gd": "73f9eeb5fd82ac6434ad3ecc6ff48d57f79f04cf96ab45a003cd3fbdd80a464e",
+    "addons/pixelfx/effects/water/water_jet.gd": "64972a050fff47d448f3973bc807eaa78f8cf74707a942680eaa5fe2ba06f28a",
+    "addons/pixelfx/effects/water/water_orb.gd": "bc1f22fb36a7bfd55aaa1d5abc25f651cf4ed49f07317092bf035797ff8b5b1e",
+    "addons/pixelfx/effects/water/waterfall.gd": "c596791c8f779779160bca8cccf7fd0d62d9ffde9f0cc97a46c7988e4eec08a7",
+    "addons/pixelfx/effects/water/wave_crash.gd": "20d24bf83b8b7bfb87bd1afaba1c0f397e519723a8ca5d4e8224b60275bacad0",
+    "addons/pixelfx/effects/water/whirlpool.gd": "11bc90f79e1af3592f05db7923a66f30e7d051ce3f0dd90d83d78c2762811c50",
+    "addons/pixelfx/pixel_fx_player_2d.gd": "2b20e60d13e79a8c86a7e75afaa47e98e130079ee53589e1a688b73c15df3ef6",
+    "addons/pixelfx/presets/arcane_fireball.tres": "f49fa931205c2ff83f16021c0a3ad68687f4d03e590d36ae636d6d99ea86cca6",
+    "addons/pixelfx/presets/arrow.tres": "e84b1decca4be064642467b3e1de39aac1ccdb92ca3864d05f36099edb889d6d",
+    "addons/pixelfx/presets/blizzard_vortex.tres": "a926f2aca46a17ed05ac41f6840a00419fe9d4a26cc1326def355bd5d8652131",
+    "addons/pixelfx/presets/brazier.tres": "539ed5e5f3af74a570744771ec4344a1b3a1df31a994b5ffc6a3efa081d09739",
+    "addons/pixelfx/presets/bubbles.tres": "c2b896a97cacaf0659ab03206a6e81e93ce3f8afc1f8532e32229c1cbdb2a903",
+    "addons/pixelfx/presets/bullet_tracer.tres": "a38623c2e8c361d6b7e0cdb37e9ccb0d2989c498222fac3f2db31b3f0751a705",
+    "addons/pixelfx/presets/campfire.tres": "0f406eb89af932f50bccd159c3542639ccb6ecde1a2fabf14ed7bcf905e5c5dc",
+    "addons/pixelfx/presets/candle.tres": "324313f08ccc72c4e211b14e9b78e480c7232b9a07a0bc10b4996a99f24da66a",
+    "addons/pixelfx/presets/cannonball.tres": "8f5c165a4488a4d8b885f678be8525bc4ed62003363f0f67dff4594a409aeb8b",
+    "addons/pixelfx/presets/drip.tres": "59f7b5ab805dcbff56814d799fb85f93c1604c4129652adf039bd16a75d8b1fb",
+    "addons/pixelfx/presets/energy_disc.tres": "2bca8e35960a0db7630329a3295d117e9913e5a065f9b9e81ff726faa413790d",
+    "addons/pixelfx/presets/feather_burst.tres": "f7f70ba434c672457922137fce5f964a75a39c4beeefb236f7146a07d2b84787",
+    "addons/pixelfx/presets/fire_breath.tres": "0aa2a8c7f533136c9cfc92edafa22e9d95fc7929df436ca07052d9498a0a5d50",
+    "addons/pixelfx/presets/fire_tornado.tres": "9778f730449219c01ca51af5155f12c588ef2e3a3461c5a1046b84c00f9e0f0f",
+    "addons/pixelfx/presets/fireball.tres": "a6589f23d455f2e6a47151d3faed016977a45f975844aff3ac825dab4ea2befb",
+    "addons/pixelfx/presets/flame_pillar.tres": "b433205fd37eace271d85080c9aa8e032a15a6ffc55393d17b855d6dfd2b3a99",
+    "addons/pixelfx/presets/flamethrower.tres": "c691e96c4311e7da161f891edd17a497d482718adeb3bb89adf35c4734580074",
+    "addons/pixelfx/presets/flare.tres": "61cd820b2d2026f317ec5c1f18988c69573f376a6b14f188bdf864a095617352",
+    "addons/pixelfx/presets/fountain.tres": "f0155e799e3a8fd1707281782a8155fec4c3836ac90024f6d9e10964d9887cc1",
+    "addons/pixelfx/presets/frost_breath.tres": "435e27466a983b2c2d6aa068eb884b570155779bd56141218f4313b82f35dd6e",
+    "addons/pixelfx/presets/geyser.tres": "eb4ee2a73c557645779871d393ffc75e6153b3e42adc9c2e29ae260c4ffbdce0",
+    "addons/pixelfx/presets/heal_aoe.tres": "43e1bb31ce69be35d809d13511cdaa3a6da4c687094a287c74986b213c78f09d",
+    "addons/pixelfx/presets/hit_spark.tres": "2faad17759c56ab1f7a1739e59b51ccb9c695298437520a041db4eb64132dc37",
+    "addons/pixelfx/presets/holy_pillar.tres": "c7a452c0680e7e04f1b9cc51c77a9aa2b6ff6faa0197d2811d51bc9c688923a2",
+    "addons/pixelfx/presets/homing_missile.tres": "31bd62bfb3a947a91d575c3e21170e0ddb22bb22ebbeb91df1b0a3d5ba59ec39",
+    "addons/pixelfx/presets/ice_crystal.tres": "c34a1b84a527069508174711db1ec129d722a7b79f4afbd250846f1308307037",
+    "addons/pixelfx/presets/ice_lance.tres": "2ededf82c4e5d17de983d7fef64558ea27ca6a5155e9ecc0dfa05d739b954479",
+    "addons/pixelfx/presets/ice_shatter.tres": "f39f657428faf0b78fbca82984769db3b3737baa0d8461a1015c2231b7f91e48",
+    "addons/pixelfx/presets/ice_spikes.tres": "fbcbae8a07cb39d74ed362dbfc049465e59db8f543acd498fdffb42fa4e56dbc",
+    "addons/pixelfx/presets/icicle_fall.tres": "ce0a5a4197aa928262b8b66993163a37b736ee4d55d40ada18e0cfebe1d526f3",
+    "addons/pixelfx/presets/laser_bolt.tres": "02bb0f7b1afc7fe8f7b4f0a97f9cc81fc42abf84ef4d96b0ce866c64f0058af9",
+    "addons/pixelfx/presets/magic_missile.tres": "1384115b51c1d31a2818ce3fae4c5b111c60841aa3a399eacd2f3eef0c0d75f6",
+    "addons/pixelfx/presets/meteor.tres": "43a206a1878d209ef14996c287ca9fd84ea903128ebfdf3b00749cff4c1be3ba",
+    "addons/pixelfx/presets/muzzle_pistol.tres": "99281ea58fc448d866340d424684746baa24ef34ef9703b32d2b89b472c71c5f",
+    "addons/pixelfx/presets/muzzle_shotgun.tres": "9b29db585c2dd1850e5d8e9d4ffe579c10dd035ff2cd16da0390895c06e04c3c",
+    "addons/pixelfx/presets/muzzle_smg.tres": "66bac49b0bae34ba84332f22a14c02d5dd6ea1a37849c35cef7fea5fab3515a4",
+    "addons/pixelfx/presets/plasma_shot.tres": "185b4265e46f14cd0bfb671e16db0688196246a86e46f0c46a93d44505728f27",
+    "addons/pixelfx/presets/poof.tres": "af95047f62fa3a1706480d79a001616743bf7d51fb30a3b502c8e513b71fa69f",
+    "addons/pixelfx/presets/rain_splash.tres": "dfec9c130a38bcdb8146eb457c694cf908a406a396aa52e4d17a785d77db1239",
+    "addons/pixelfx/presets/ripples.tres": "4f034d603df600e8b0327776cd2546c5a35b8b6a2580b01e27f55538ce45a1b6",
+    "addons/pixelfx/presets/rocket.tres": "707291e7a6ea3a5776ccf1160f8516c20db5d0ba4cdd578d3f931d41c5c4d7c9",
+    "addons/pixelfx/presets/small_explosion.tres": "c097bd1e9c2a9b1136e6f07378e406b4b99d9eba433930d8ed447fdf4811415e",
+    "addons/pixelfx/presets/smite.tres": "8496991ad5dfad9877cb1936baf2cc70a59394ebeebb52f9e1d73e740a437e5a",
+    "addons/pixelfx/presets/snowflake_burst.tres": "338b84348794ad16545e8f9e33dbde91852b85d9603ce06daace2955ef0fe464",
+    "addons/pixelfx/presets/spirit_flame.tres": "5b6005c60e7acfe98f86304e200ad4f310ce187bf46557261b0d44deceb5f411",
+    "addons/pixelfx/presets/splash.tres": "57f64028ee62d516352fa249e15595d034fe804047e92f02a6c579451b62a455",
+    "addons/pixelfx/presets/sunburst.tres": "30ffffccba81aaadd3595d1cc5b8d09d28ed7571c2daaebab0e4142f501796a6",
+    "addons/pixelfx/presets/torch.tres": "4dcad56125e022bb33ea658b5091ec1316e448ac2aafb30fb3e2b3ae09b6059f",
+    "addons/pixelfx/presets/water_jet.tres": "0ad6054089be42c96a2638448719afb5b1a7d6f90175d3f78b10a7176cf0a6d6",
+    "addons/pixelfx/presets/water_orb.tres": "33214920c520a483a61850b43daa70b7f133265db5611c14f11def456a979fb7",
+    "addons/pixelfx/presets/waterfall.tres": "d72ff9e1274ea7175dbcc616146b62cb346487bb5c2d9e0d59f39b4e077162fd",
+    "addons/pixelfx/presets/wave_crash.tres": "062cd150c2241c646eef69f75940f95987d8909c3d3cf0d7e7f6d0392f2877a6",
+    "addons/pixelfx/presets/whirlpool.tres": "0c26ca51884d2629555db2d4210d5151834b0ac1570b801269ef1ff0b996f879",
+    "addons/pixelfx/resources/preset.gd": "f7a854f23c1d80dfb272d9af6bf22d8a19cb3d884aadd1d843b5d57c72ceb9ed",
+    "addons/pixelfx/runtime/frame_cache.gd": "6cc45270d71826666435d9fba11a83577674fb90664de8ed40b2fb443d9c1691",
+    "addons/pixelfx/runtime/layer_2d.gd": "f14391ec22126ce128547cf60052dd7c52753cc84e6fdc48601d377b028fcc2f",
+    "addons/pixelfx/runtime/pool.gd": "9417d76b978669df5c6386301ed23bc79ff587247bb69f6b5d06e6b6974ca350",
+    "addons/pixelfx/runtime/preloader.gd": "01b309c6d1336f014af6cee0685d8173ea49ed964895ce62590b0fb4c4e193c9",
+    "addons/pixelfx/runtime/renderer.gd": "9f1ed4764b7c63297f9e1ecea694e972ca1d029614e5fae82f67bd75e4f8dd45",
+    "demos/pixelfx/b2_simulations_gallery.gd": "389c26cf4d3cd7c57bf8e01be035019cb228e7503e1f8bb0d75cd2722e6d2aaa",
+    "demos/pixelfx/b2_simulations_gallery.tscn": "f7f2f60376835685f1dc16741010544c60bdc26a09a600ab2f2a56bedb455012",
+    "docs/images/b2-simulations-effects.png": "92b5ff2094a4f51c0e7aa56ba6d8be9ba6143e5178a38daf575e45b353ccbe0d",
+    "tests/pixelfx/batches/b2-simulations.json": "2fae4eaddfaf3fff42f0953395205f214c1b6d17d76ae5c6eea1ed6b61920d1e"
+  },
+  "effects": {
+    "fire/flame-pillar": {
+      "implementation": "addons/pixelfx/effects/fire/flame_pillar.gd",
+      "implementation_sha256": "dd65c54935bd3374a96a7a6b69f162acbe3ecb6b3b59caf7a8948a4b3f432e38",
+      "stateful": true,
+      "parity_cases": 215,
+      "byte_exact": 214,
+      "performance": {
+        "note": "Four lifecycle samples; not an exhaustive peak or real-time frame-rate guarantee.",
+        "sampled_cold_ms_max": 134.781,
+        "sampled_cold_ms_mean": 40.43825,
+        "samples": 4
+      }
+    },
+    "fire/meteor": {
+      "implementation": "addons/pixelfx/effects/fire/meteor.gd",
+      "implementation_sha256": "97cc933b7af42ab22bd035e91dda3c72a31e50660a79bb1bd8438f41759b33b8",
+      "stateful": true,
+      "parity_cases": 208,
+      "byte_exact": 206,
+      "performance": {
+        "note": "Four lifecycle samples; not an exhaustive peak or real-time frame-rate guarantee.",
+        "sampled_cold_ms_max": 60.189,
+        "sampled_cold_ms_mean": 32.97175,
+        "samples": 4
+      }
+    },
+    "projectiles/homing-missile": {
+      "implementation": "addons/pixelfx/effects/projectiles/homing_missile.gd",
+      "implementation_sha256": "9081de5cfd49d95fb58f1fe28a82bbb24c27922291fdf0e8639e2aac195c6ff5",
+      "stateful": true,
+      "parity_cases": 173,
+      "byte_exact": 173,
+      "performance": {
+        "note": "Four lifecycle samples; not an exhaustive peak or real-time frame-rate guarantee.",
+        "sampled_cold_ms_max": 27.853,
+        "sampled_cold_ms_mean": 9.1165,
+        "samples": 4
+      }
+    },
+    "ice/ice-shatter": {
+      "implementation": "addons/pixelfx/effects/ice/ice_shatter.gd",
+      "implementation_sha256": "b2f241dd4bdaceecf7b3817f38aee63544153072878785442f57ecb2b9215c5a",
+      "stateful": true,
+      "parity_cases": 140,
+      "byte_exact": 139,
+      "performance": {
+        "note": "Four lifecycle samples; not an exhaustive peak or real-time frame-rate guarantee.",
+        "sampled_cold_ms_max": 16.888,
+        "sampled_cold_ms_mean": 10.25675,
+        "samples": 4
+      }
+    },
+    "ice/ice-spikes": {
+      "implementation": "addons/pixelfx/effects/ice/ice_spikes.gd",
+      "implementation_sha256": "21ef4ec4536d776691336bad0a628bdfad90c37b7b4b272b6b6dd63806eb231f",
+      "stateful": true,
+      "parity_cases": 162,
+      "byte_exact": 161,
+      "performance": {
+        "note": "Four lifecycle samples; not an exhaustive peak or real-time frame-rate guarantee.",
+        "sampled_cold_ms_max": 51.79,
+        "sampled_cold_ms_mean": 21.55025,
+        "samples": 4
+      }
+    },
+    "ice/icicle-fall": {
+      "implementation": "addons/pixelfx/effects/ice/icicle_fall.gd",
+      "implementation_sha256": "71e8e10e2fff59e84beaac13a50bc5f5d535cc55be45d59a9d30296631dcce5e",
+      "stateful": true,
+      "parity_cases": 134,
+      "byte_exact": 134,
+      "performance": {
+        "note": "Four lifecycle samples; not an exhaustive peak or real-time frame-rate guarantee.",
+        "sampled_cold_ms_max": 5.583,
+        "sampled_cold_ms_mean": 2.565,
+        "samples": 4
+      }
+    },
+    "ice/snowflake-burst": {
+      "implementation": "addons/pixelfx/effects/ice/snowflake_burst.gd",
+      "implementation_sha256": "64e84f6a20d4bde638c03121a267acfea8af701364ee98a3219ade3441d77968",
+      "stateful": true,
+      "parity_cases": 160,
+      "byte_exact": 160,
+      "performance": {
+        "note": "Four lifecycle samples; not an exhaustive peak or real-time frame-rate guarantee.",
+        "sampled_cold_ms_max": 15.111,
+        "sampled_cold_ms_mean": 5.42075,
+        "samples": 4
+      }
+    },
+    "water/geyser": {
+      "implementation": "addons/pixelfx/effects/water/geyser.gd",
+      "implementation_sha256": "f519d19770ba867efcf1b6975249f3476854ad8a5dfa2df3ce715b525fe8dd1c",
+      "stateful": true,
+      "parity_cases": 214,
+      "byte_exact": 161,
+      "performance": {
+        "note": "Four lifecycle samples; not an exhaustive peak or real-time frame-rate guarantee.",
+        "sampled_cold_ms_max": 82.302,
+        "sampled_cold_ms_mean": 23.52175,
+        "samples": 4
+      }
+    },
+    "water/wave-crash": {
+      "implementation": "addons/pixelfx/effects/water/wave_crash.gd",
+      "implementation_sha256": "20d24bf83b8b7bfb87bd1afaba1c0f397e519723a8ca5d4e8224b60275bacad0",
+      "stateful": true,
+      "parity_cases": 152,
+      "byte_exact": 110,
+      "performance": {
+        "note": "Four lifecycle samples; not an exhaustive peak or real-time frame-rate guarantee.",
+        "sampled_cold_ms_max": 25.311,
+        "sampled_cold_ms_mean": 9.60325,
+        "samples": 4
+      }
+    },
+    "holy/feather-burst": {
+      "implementation": "addons/pixelfx/effects/holy/feather_burst.gd",
+      "implementation_sha256": "68f06a81e617e4850d64ca5a8b989ad306743d16c349107b769690282649f4e6",
+      "stateful": true,
+      "parity_cases": 147,
+      "byte_exact": 147,
+      "performance": {
+        "note": "Four lifecycle samples; not an exhaustive peak or real-time frame-rate guarantee.",
+        "sampled_cold_ms_max": 13.795,
+        "sampled_cold_ms_mean": 8.30025,
+        "samples": 4
+      }
+    },
+    "holy/heal-aoe": {
+      "implementation": "addons/pixelfx/effects/holy/heal_aoe.gd",
+      "implementation_sha256": "33111f4d3818554c11448e56bd7b72ffe251ffabf71e6b1066cea0493ffb440d",
+      "stateful": true,
+      "parity_cases": 151,
+      "byte_exact": 151,
+      "performance": {
+        "note": "Four lifecycle samples; not an exhaustive peak or real-time frame-rate guarantee.",
+        "sampled_cold_ms_max": 32.958,
+        "sampled_cold_ms_mean": 14.13175,
+        "samples": 4
+      }
+    },
+    "holy/holy-pillar": {
+      "implementation": "addons/pixelfx/effects/holy/holy_pillar.gd",
+      "implementation_sha256": "7fedf6051147b6a1590a6fa365a15c6044f511319c9e3053530fd8e823a9e8c5",
+      "stateful": true,
+      "parity_cases": 169,
+      "byte_exact": 169,
+      "performance": {
+        "note": "Four lifecycle samples; not an exhaustive peak or real-time frame-rate guarantee.",
+        "sampled_cold_ms_max": 54.729,
+        "sampled_cold_ms_mean": 26.59525,
+        "samples": 4
+      }
+    },
+    "holy/smite": {
+      "implementation": "addons/pixelfx/effects/holy/smite.gd",
+      "implementation_sha256": "f1662a8d007939c19a86134430222bc13c83fc3acfb529623cbe9ebdd3d15503",
+      "stateful": true,
+      "parity_cases": 141,
+      "byte_exact": 141,
+      "performance": {
+        "note": "Four lifecycle samples; not an exhaustive peak or real-time frame-rate guarantee.",
+        "sampled_cold_ms_max": 17.309,
+        "sampled_cold_ms_mean": 4.9235,
+        "samples": 4
+      }
+    }
+  },
+  "local_shared_source_regression": {
+    "verified_at": "2026-11-10T06:40:12.448727+00:00",
+    "environment": {
+      "cpu": "Apple M4 Pro",
+      "display": "headless",
+      "godot": "4.7.2-stable (official)",
+      "os": "macOS"
+    },
+    "pixel_cases": 7081,
+    "editor_checks": 979,
+    "changes": {
+      "addons/pixelfx/core/frame.gd": {
+        "previous_sha256": "5277dcc8ba034965dc84d4d13022c3ed47a4816603cd4ffc7dc8110f43066cd4",
+        "current_sha256": "1659a4e0587ffef17a8cd35dc6ae5f9748911768033631c85bd849c228da22df"
+      },
+      "addons/pixelfx/editor/preview_dock.gd": {
+        "previous_sha256": "403f37facc11b6d66e1b8a74b4f6d840f4610dac516e2aeb2c50a32d125b3e1d",
+        "current_sha256": "c13ac52e1926a6f9f67b91574cbb3386bd148292104ab578c9145729b5ee5597"
+      },
+      "addons/pixelfx/runtime/renderer.gd": {
+        "previous_sha256": "71613e61305176dd75bbc848c2da860cc0a590155b6394f1c6f8495caa95b80c",
+        "current_sha256": "9f1ed4764b7c63297f9e1ecea694e972ca1d029614e5fae82f67bd75e4f8dd45"
+      }
+    },
+    "artifact_sha256": {
+      "builds/pixelfx/reference-release.log": "13d30dacd2c30f239d2db338d20df4022ad6a8b53dc242059773510823c51fcb",
+      "builds/pixelfx/parity-release.log": "99422557cbfcaa96eebdcf8e3747ac9d615609267c70860b7313de0123e637dd",
+      "builds/pixelfx/runtime-release.log": "da8fee9baa2c52bcfb3ace83fcf0cd1469eb6c6114b599c3c1083ecf146757b7",
+      "builds/pixelfx/catalog-release.log": "f457adca4eb29b03d657113621f209d578f1bd54edaa52a062d7ccad33f48b50",
+      "builds/pixelfx/reference-b1.log": "5223a3a5dc40c6df8f6a2cc16c7207e03f58a61414d633896cdc09c51baf104e",
+      "builds/pixelfx/parity-b1.log": "693ef8f6a5e802191fb907fbb57948ff54aaf58365e2c4d1bf73496ede000acb",
+      "builds/pixelfx/runtime-b1.log": "f4ae436fe18b831b6d3a20bfffc70923b8f33adacc8317dc6440bd34ffab38a4",
+      "builds/pixelfx/soak-b1.log": "2adcc981a8b63a8df22e64f01333b33141c24d1a924b6736ad78282db88d2835",
+      "builds/pixelfx/reference-b2.log": "717bea85c6e906c2571227ada2242e44192ad954e3ea86df40f62f96cad42eb7",
+      "builds/pixelfx/parity-b2.log": "cfa595ee28763af67aec0c8284ba2fdf25e8bfa9d76ad82eb2ba938e2631727d",
+      "builds/pixelfx/runtime-b2.log": "8a7e2b3e7c75eb952d9d19a4299165bb55927c70694a0d932e8698d4d3cce38a",
+      "builds/pixelfx/catalog-b2.log": "e1747215ce5ce91033fa885d71a47775309ca922f2852c0934af6338d08f431f",
+      "builds/pixelfx/soak-b2.log": "f3ab5674f54f8484c965fb965c32a350e9cd91846002f10eb64d0f5b668b8707",
+      "builds/pixelfx/reference-b2-elements.log": "80b169d2ba5e28c7f2a5f1a31a30035e25f3d04681340f0fe7fe474925eb43cb",
+      "builds/pixelfx/parity-b2-elements.log": "ad7c5495a98bf19cb5673b711f7f541a60f0e09f759d7b84553e9e6dafd3c4df",
+      "builds/pixelfx/runtime-b2-elements.log": "ff5519fe02fdb5320f71cd4c74aecb264e7ef35666b85510242dd2e3b7879101",
+      "builds/pixelfx/catalog-b2-elements.log": "30ba1f62d3cf2e2cc99f414ba1471ced178252e826f241aa45e2d922b296ee0f",
+      "builds/pixelfx/soak-b2-elements.log": "3f3bc1724e8e658e6a3e8267d957d8d5456dd93e42a47373a4cb6b6c6792ad6c",
+      "builds/pixelfx/reference-b2-simulations.log": "34941124de684860ffd6c14c487ff9d9d2bd57f1c47972ddfd08d9c34b8a89df",
+      "builds/pixelfx/parity-b2-simulations.log": "a73d4dc031cae7239cf4cf5a052b373795e0151fb43aaac64b07382a5fde1cca",
+      "builds/pixelfx/runtime-b2-simulations.log": "6d5dc7146e409e0e59945abf2696c806bcfd9a493421a1664c9269c1f57c9b11",
+      "builds/pixelfx/catalog-b2-simulations.log": "c7181005269f8560b23d78610d04c216289011db792347c7594f935d6c5b12cc",
+      "builds/pixelfx/soak-b2-simulations.log": "9719f99ac4a4f8f7fd9e5e25b78d0960b6fc397c6ac218074cbf4d239c83d460",
+      "builds/pixelfx/benchmark-release.log": "14611d1938d90843e6cd598588c576894001960b908f83c501d4af9eb04bf5d4",
+      "builds/pixelfx/editor-release.log": "441b3f4513d12f4dcdf148b29f7db9c23815c5756bf26dd5538ab819ca394c86",
+      "builds/pixelfx/parity.json": "3035722d1a89d393bcbe6277436da8d7c79eba1ad505726f6c108a8758f85f53",
+      "builds/pixelfx/parity-b1.json": "ec9aa7b74fa48c13678abb188724d43c8727d33335deb0d0ccdb0a3f6721110e",
+      "builds/pixelfx/parity-b2.json": "d2574bc004bdf4f5d919fe1c5a65492f1a81e007145cac2fce308b31f93a01d5",
+      "builds/pixelfx/parity-b2-elements.json": "6743d96abf87674b1b4890f1e9adfc0c7abc231b64c2290ab859042e7da3079e",
+      "builds/pixelfx/parity-b2-simulations.json": "b86386a5507528cae4feae6238d77649172870316b5d8b7e677f168c9aeb31ae",
+      "builds/pixelfx/editor-qa.log": "b39e17a65b3e930e419dcd72dd6eeafca51fccd02c1aebbb6384e627128c5add"
+    },
+    "scope": "Current shared frame/renderer/Inspector changes; historical visual and Linux CI evidence retains its original scope."
+  }
+}

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Inventory" format=3 uid="uid://b83638uqir3nv"]
+
+[ext_resource type="Script" uid="uid://bllq8vi0d3l0f" path="res://scripts/bag_info/inventory.gd" id="1_8xvxh"]
+[ext_resource type="Script" uid="uid://c0w4gmpbjyg10" path="res://scripts/bag_info/slot.gd" id="2_v0kxp"]
+[ext_resource type="Resource" uid="uid://drhxotgny152r" path="res://scripts/bag_info/item_data/banana.tres" id="3_v0kxp"]
+
+[sub_resource type="Resource" id="Resource_4cwyo"]
+script = ExtResource("2_v0kxp")
+item = ExtResource("3_v0kxp")
+count = 2
+metadata/_custom_type_script = "uid://c0w4gmpbjyg10"
+
+[sub_resource type="Resource" id="Resource_fnkck"]
+script = ExtResource("2_v0kxp")
+item = ExtResource("3_v0kxp")
+count = 1
+metadata/_custom_type_script = "uid://c0w4gmpbjyg10"
+
+[sub_resource type="Resource" id="Resource_yhg4e"]
+script = ExtResource("2_v0kxp")
+item = ExtResource("3_v0kxp")
+count = 44
+metadata/_custom_type_script = "uid://c0w4gmpbjyg10"
+
+[sub_resource type="Resource" id="Resource_ipekp"]
+script = ExtResource("2_v0kxp")
+item = ExtResource("3_v0kxp")
+count = 33
+metadata/_custom_type_script = "uid://c0w4gmpbjyg10"
+
+[resource]
+script = ExtResource("1_8xvxh")
+slots = Array[ExtResource("2_v0kxp")]([SubResource("Resource_4cwyo"), SubResource("Resource_fnkck"), SubResource("Resource_yhg4e"), SubResource("Resource_ipekp"), null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
+metadata/_custom_type_script = "uid://bllq8vi0d3l0f"

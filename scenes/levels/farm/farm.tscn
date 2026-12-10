@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://bvtyugdsjrxeq"]
 
 [ext_resource type="PackedScene" uid="uid://b81cs6iopig34" path="res://scenes/actors/player/player.tscn" id="1_pwklu"]
+[ext_resource type="Script" uid="uid://c30vr4eihddx0" path="res://scenes/levels/farm/farm.gd" id="1_rdugr"]
 [ext_resource type="Script" uid="uid://bk13nfynsvtvr" path="res://scenes/levels/terrain/terrain_manager.gd" id="2_6djgr"]
 [ext_resource type="Material" uid="uid://cmbcfxlkxxnwq" path="res://addons/TileMapDual/ghost_material.tres" id="3_tucy8"]
 [ext_resource type="TileSet" uid="uid://cfrwjtdwkfojd" path="res://scenes/levels/terrain/wasteland.tres" id="4_kvnxd"]
@@ -10,9 +11,11 @@
 [ext_resource type="TileSet" uid="uid://u3fqjfh8gc8m" path="res://scenes/levels/terrain/lava_1.tres" id="7_rdugr"]
 [ext_resource type="TileSet" uid="uid://cylskhvrrcl0v" path="res://scenes/levels/terrain/lava_2.tres" id="8_yp5e8"]
 [ext_resource type="TileSet" uid="uid://clov5gsfvny0q" path="res://scenes/levels/terrain/lava_3.tres" id="9_8fihv"]
+[ext_resource type="PackedScene" uid="uid://5qw5i4gggesj" path="res://scripts/utils/bag_ui.tscn" id="12_yp5e8"]
 
 [node name="Farm" type="Node2D" unique_id=908577025]
 y_sort_enabled = true
+script = ExtResource("1_rdugr")
 
 [node name="TerrainManager" type="Node" parent="." unique_id=237999156]
 script = ExtResource("2_6djgr")
@@ -74,5 +77,10 @@ script = ExtResource("5_o0yj5")
 godot_4_3_compatibility = false
 metadata/_custom_type_script = "uid://cjk8nronimk5r"
 
-[node name="CharacterBody2D" parent="." unique_id=1276235960 instance=ExtResource("1_pwklu")]
+[node name="player" parent="." unique_id=1276235960 node_paths=PackedStringArray("terrain") instance=ExtResource("1_pwklu")]
 z_index = 6
+terrain = NodePath("../TerrainManager")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1420642525]
+
+[node name="bag_ui" parent="CanvasLayer" unique_id=1437049700 instance=ExtResource("12_yp5e8")]

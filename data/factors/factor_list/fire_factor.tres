@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FactorData" format=3 uid="uid://de7508v843tfa"]
+
+[ext_resource type="Script" uid="uid://gwv330n37ya1" path="res://data/factors/factor_data.gd" id="1_nh08v"]
+[ext_resource type="Texture2D" uid="uid://rxll8ii0inc6" path="res://resources/pic/factors/fire_factor.png" id="2_dd2u2"]
+
+[resource]
+script = ExtResource("1_nh08v")
+id = 1
+name = "火因子"
+texture = ExtResource("2_dd2u2")
+count = 3
+description = "测试显示"
+metadata/_custom_type_script = "uid://gwv330n37ya1"

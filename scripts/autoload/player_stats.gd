@@ -1,17 +1,69 @@
 # player_stats
 # 角色状态记录
+## 1：角色魔力以及更改
+## 2：因子获取记录
 extends Node
 
+var debug: bool = false
+# ====== 角色状态变量 ======
+var mana_max: int = 100
+var mana: int =100
+var player_pos :Vector2 = Vector2.ZERO
+# ========================
 
-# Called when the node enters the scene tree for the first time.
+# ====== 因子类变量 ======
+const FACTOR_INVENTORY: FactorInventory = preload("uid://b45jtmiddv8ck") # 因子库
+const FACTOR: PackedScene = preload("uid://23gmps5101mn") # 因子场景
+var factor_count: Dictionary[String, int] = { # 角色持有因子计数
+	"fire_factor": 2,
+	"ice_factor": 5
+} 
+# ======================
+
+
 func _ready() -> void:
 	# 向天数更新系统提交玩家状态优先级
 	GameClock.register_day_handler(_refill_mana, 90)
-
-
-func _refill_mana(_day: int):
-	print("玩家魔力已经恢复")
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+	
 func _process(_delta: float) -> void:
 	pass
+
+# ====== 角色魔力 ======
+# 改变定量魔力，默认为正
+func change_mana(num: int) -> void:
+	# 若消耗空
+	if mana + num < 0:
+		dead_manager()
+	# 到顶则截断
+	mana = min(mana_max, mana + num)
+
+# 恢复魔力至满值
+func _refill_mana(_day: int):
+	mana = mana_max
+	
+# 死亡函数（当前为空）
+func dead_manager() -> void:
+	print("你死啦！！！")
+# =====================
+
+# ====== 因子类 ======
+# 产生因子：先真实增加因子数量，然后播放动画
+func add_factor(factor_name: String, count: int, pos: Vector2) -> void:
+	if debug:
+		print("因子名称： ", factor_name, ", 数量: ", count)
+	
+	# 先加因子数量，放置切场景等打断动画加不上
+	var cur_factor: FactorData = FACTOR_INVENTORY.ALL[factor_name]
+	if debug:
+		print(cur_factor.name)
+	factor_count[factor_name] += count
+
+	# 实际产生因子，播放因子产生动画,最多产生10个节点
+	for i in range(min(count, 10)):
+		var one_factor_scene = FACTOR.instantiate()
+		one_factor_scene.setup(cur_factor, pos)
+		get_tree().current_scene.add_child(one_factor_scene)
+		
+		if debug:
+			print("player 里设置的坐标: ", one_factor_scene.global_position)
+# ===================

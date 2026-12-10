@@ -22,7 +22,7 @@ var _terrain_array: Dictionary[Vector2i, String] = {}
 
 @export var map_id: StringName                      # 地图 id，注册用
 @export var LUBOUNDARY: Vector2i = Vector2i(0, 0)   # 地块左上边界
-@export var RDBOUNDARY: Vector2i = Vector2i(10, 10) # 地块右下边界
+@export var RDBOUNDARY: Vector2i = Vector2i(100, 100) # 地块右下边界
 
 
 # ====== 常量 ======
@@ -56,7 +56,7 @@ func _ready() -> void:
 	build_terrain_array()
 	
 	# 注册区域
-	FarmManager.register_grid("farm", _on_day_advanced)
+	FarmManager.register_grid(map_id, _on_day_advanced)
 	
 	# 退出绑定
 	tree_exiting.connect(_unregister)
@@ -96,6 +96,18 @@ func all_cells() -> Array[Vector2i]:
 		for x in range(LUBOUNDARY.x, RDBOUNDARY.x + 1):
 			out.append(Vector2i(x, y))
 	return out
+
+# 世界坐标 → 格子坐标
+#func world_to_cell(pos: Vector2) -> Vector2i:
+#	return Vector2i(int(pos.x / 16), int(pos.y / 16))
+func world_to_cell(world_pos: Vector2) -> Vector2i:
+	var layer: TileMapDual = terrain_type_array.values()[0]
+	return layer.local_to_map(layer.to_local(world_pos))
+		
+# 格子坐标 → 世界坐标（格子中心）
+func cell_to_world(cell: Vector2i) -> Vector2:
+	var layer: TileMapDual = terrain_type_array.values()[0]
+	return layer.to_global(layer.map_to_local(cell))
 # ======================
 
 # ====== 地块相关逻辑 ======
@@ -135,6 +147,20 @@ func set_terrain(coords:Vector2i, type: String = 'wasteland') -> void:
 	## 将更新通知别人（待办）
 	#terrain_changed.emit(coords, old, id)
 
+# 对某一格施加魔法
+func apply_magic(cell: Vector2i, element: String, level: int) -> void:
+	if not in_bounds(cell):
+		return
+	var cur := get_terrain(cell)
+	var nxt := TerrainTable.resolve(cur, element, level)
+	if nxt != cur:
+		set_terrain(cell, nxt)
+
+# 范围施加魔法
+func apply_magic_boundary(cell: Vector2i, effect_dic: Dictionary) -> void:
+	for key in effect_dic.keys():
+		var pos :Vector2i = cell + key
+		apply_magic(pos, effect_dic[key][0], effect_dic[key][1])
 # ====================
 
 

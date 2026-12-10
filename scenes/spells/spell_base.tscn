@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://qwr1870t8iux"]
+
+[ext_resource type="Script" uid="uid://c8ywi8348pqep" path="res://scenes/spells/spell_base.gd" id="1_so2co"]
+
+[node name="SpellBase" type="Node2D" unique_id=792507219]
+script = ExtResource("1_so2co")
+
+[node name="Back" type="AnimatedSprite2D" parent="." unique_id=1869355578]
+
+[node name="Front" type="AnimatedSprite2D" parent="." unique_id=451260138]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1211630753]

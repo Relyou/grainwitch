@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FactorData" format=3 uid="uid://dmtuajuyfijyw"]
+
+[ext_resource type="Script" uid="uid://gwv330n37ya1" path="res://data/factors/factor_data.gd" id="1_kx0ol"]
+[ext_resource type="Texture2D" uid="uid://br0jxm3r4wia2" path="res://resources/pic/factors/ice_factor.png" id="2_emcg6"]
+
+[resource]
+script = ExtResource("1_kx0ol")
+id = 2
+name = "冰因子"
+texture = ExtResource("2_emcg6")
+description = "测试冰因子"
+metadata/_custom_type_script = "uid://gwv330n37ya1"

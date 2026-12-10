@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cbnpto578k8wh"]
+
+[ext_resource type="Script" uid="uid://df08o157oao11" path="res://scenes/ui/spell_wheel.gd" id="1_qp0dk"]
+[ext_resource type="Texture2D" uid="uid://djm8ylh51v1bp" path="res://resources/pic/spells/spell_whell.png" id="2_j4pu6"]
+
+[node name="SpellWheel" type="CanvasLayer" unique_id=1929618763]
+scale = Vector2(6, 6)
+transform = Transform2D(6, 0, 0, 6, 0, 0)
+script = ExtResource("1_qp0dk")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1600850399]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="WheelRoot" type="Control" parent="." unique_id=1962671892]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="WheelRoot" unique_id=2099934463]
+layout_mode = 0
+offset_left = -32.166664
+offset_top = -73.833336
+offset_right = 223.83334
+offset_bottom = 182.16666
+scale = Vector2(0.3, 0.3)
+pivot_offset = Vector2(128.66667, 127)
+offset_transform_scale = Vector2(0, 0)
+texture = ExtResource("2_j4pu6")
+stretch_mode = 3

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bdcjsqwfviupk"]
+
+[ext_resource type="Script" uid="uid://sohgkg06au20" path="res://scripts/utils/slot_item.gd" id="1_l4ghp"]
+
+[node name="slot_item" type="Control" unique_id=1046861592]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_l4ghp")
+
+[node name="ItemTexture" type="TextureRect" parent="." unique_id=792031916]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AmountLabel" type="Label" parent="." unique_id=1232951138]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 11.0
+offset_right = 31.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 14
+text = "16"
+horizontal_alignment = 1
+vertical_alignment = 1

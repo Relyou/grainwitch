@@ -1,3 +1,4 @@
+# item_data.gd
 extends Resource
 
 class_name ItemData
