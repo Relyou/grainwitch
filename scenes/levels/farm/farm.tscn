@@ -11,6 +11,7 @@
 [ext_resource type="TileSet" uid="uid://u3fqjfh8gc8m" path="res://scenes/levels/terrain/lava_1.tres" id="7_rdugr"]
 [ext_resource type="TileSet" uid="uid://cylskhvrrcl0v" path="res://scenes/levels/terrain/lava_2.tres" id="8_yp5e8"]
 [ext_resource type="TileSet" uid="uid://clov5gsfvny0q" path="res://scenes/levels/terrain/lava_3.tres" id="9_8fihv"]
+[ext_resource type="Script" uid="uid://ch25hmx8j7xad" path="res://scenes/levels/terrain/crop_container.gd" id="12_8fihv"]
 [ext_resource type="PackedScene" uid="uid://di103c2qrp32y" path="res://scenes/plants/crop.tscn" id="12_yp5e8"]
 
 [node name="Farm" type="Node2D" unique_id=908577025]
@@ -82,5 +83,6 @@ z_index = 6
 terrain = NodePath("../TerrainManager")
 
 [node name="CropContainer" type="Node" parent="." unique_id=1323476536]
+script = ExtResource("12_8fihv")
 
 [node name="Crop" parent="CropContainer" unique_id=2066215622 instance=ExtResource("12_yp5e8")]

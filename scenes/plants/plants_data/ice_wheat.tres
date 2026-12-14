@@ -5,4 +5,5 @@
 
 [resource]
 script = ExtResource("1_45601")
+texture_offset = Vector2(0, -6)
 metadata/_custom_type_script = "uid://6jiej0mnqeul"

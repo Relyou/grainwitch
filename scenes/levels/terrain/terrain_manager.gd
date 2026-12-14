@@ -97,9 +97,9 @@ func all_cells() -> Array[Vector2i]:
 			out.append(Vector2i(x, y))
 	return out
 
+# 世界坐标和格子坐标互相转换的函数放 FarmManager 里去了
+
 # 世界坐标 → 格子坐标
-#func world_to_cell(pos: Vector2) -> Vector2i:
-#	return Vector2i(int(pos.x / 16), int(pos.y / 16))
 func world_to_cell(world_pos: Vector2) -> Vector2i:
 	var layer: TileMapDual = terrain_type_array.values()[0]
 	return layer.local_to_map(layer.to_local(world_pos))

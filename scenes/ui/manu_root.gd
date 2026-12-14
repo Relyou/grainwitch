@@ -37,12 +37,18 @@ func show_panel(new_index: int) -> void:
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.is_action_pressed("open_bag"):
-		open()
-		show_panel(0)
+		if is_open and index == 0:
+			close()
+		else:
+			open()
+			show_panel(0)
 		get_viewport().set_input_as_handled()
 	elif event is InputEventKey and event.is_action_pressed("open_spell_tree"):
-		open()
-		show_panel(1)
+		if is_open and index == 1:
+			close()
+		else:
+			open()
+			show_panel(1)
 	elif event is InputEventKey and event.is_action_pressed("toggle_menu"):
 		toggle()
 		get_viewport().set_input_as_handled()
