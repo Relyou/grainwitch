@@ -4,6 +4,7 @@ extends CanvasLayer
 @onready var bag_ui: Control = $PanelHost/bag_ui
 @onready var spell_tree: Control = $PanelHost/SpellTree
 
+var max_index = 2 # 菜单页最多页面
 var is_open: bool = false
 var index: int = 1
 #@onready var spell_panel: Control = $PanelHost/SpellPanel
@@ -31,18 +32,20 @@ func close() -> void:
 
 func show_panel(new_index: int) -> void:
 	index = new_index
-	dim.visible = !(index == 0)
-	bag_ui.visible = (index == 1)
-	spell_tree.visible = (index == 2)
+	bag_ui.visible = (index == 0)
+	spell_tree.visible = (index == 1)
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.is_action_pressed("open_bag"):
 		open()
-		show_panel(1)
+		show_panel(0)
 		get_viewport().set_input_as_handled()
 	elif event is InputEventKey and event.is_action_pressed("open_spell_tree"):
 		open()
-		show_panel(2)
+		show_panel(1)
 	elif event is InputEventKey and event.is_action_pressed("toggle_menu"):
 		toggle()
+		get_viewport().set_input_as_handled()
+	elif is_open and event is InputEvent and event.is_action_pressed("trans_index"):
+		show_panel((index + 1) % max_index)
 		get_viewport().set_input_as_handled()

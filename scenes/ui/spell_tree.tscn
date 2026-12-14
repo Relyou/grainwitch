@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dwrf4mufkwr0o" path="res://scenes/ui/spell_tree.gd" id="1_skd3w"]
 [ext_resource type="Texture2D" uid="uid://ccprtdlnamptl" path="res://icon.svg" id="2_nqj2o"]
+[ext_resource type="PackedScene" uid="uid://evhdiyn0r0pa" path="res://scenes/ui/spell_slot.tscn" id="3_nqj2o"]
 
 [node name="SpellTree" type="Control" unique_id=2046097898]
 clip_contents = true
@@ -28,8 +29,21 @@ offset_bottom = 565.0
 mouse_filter = 2
 texture = ExtResource("2_nqj2o")
 
-[node name="Center" type="TextureRect" parent="Canvas" unique_id=1283253427]
-layout_mode = 0
+[node name="SpellSlotManager" type="Control" parent="Canvas" unique_id=1833380815]
+anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-mouse_filter = 2
+
+[node name="fire_ball" parent="Canvas/SpellSlotManager" unique_id=1456031538 instance=ExtResource("3_nqj2o")]
+layout_mode = 1
+offset_left = 728.0
+offset_top = 167.0
+offset_right = 728.0
+offset_bottom = 167.0
+
+[node name="ice_lance" parent="Canvas/SpellSlotManager" unique_id=1528534 instance=ExtResource("3_nqj2o")]
+layout_mode = 1
+offset_left = 472.0
+offset_top = 417.0
+offset_right = 432.0
+offset_bottom = 377.0
