@@ -75,7 +75,3 @@ func bag_update():
 		one_slot_item.slot = inventory_slots
 		
 		one_slot_item.slot_item_update()
-		
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.is_action_pressed("open_bag"):
-		visible = !visible

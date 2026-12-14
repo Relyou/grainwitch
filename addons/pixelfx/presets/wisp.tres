@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="PixelFXPreset" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="PixelFXPreset" format=3 uid="uid://bqdp1wk3m2uk0"]
 
-[ext_resource type="Script" path="res://addons/pixelfx/resources/preset.gd" id="1"]
-[ext_resource type="Script" path="res://addons/pixelfx/effects/critters/wisp.gd" id="2"]
+[ext_resource type="Script" uid="uid://txygxr0nxd53" path="res://addons/pixelfx/resources/preset.gd" id="1"]
+[ext_resource type="Script" uid="uid://byxbbq54lv0nl" path="res://addons/pixelfx/effects/critters/wisp.gd" id="2"]
 
 [resource]
 script = ExtResource("1")

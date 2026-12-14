@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="PixelFXPreset" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="PixelFXPreset" format=3 uid="uid://cooo4av1awhs0"]
 
-[ext_resource type="Script" path="res://addons/pixelfx/resources/preset.gd" id="1"]
-[ext_resource type="Script" path="res://addons/pixelfx/effects/weather/rain.gd" id="2"]
+[ext_resource type="Script" uid="uid://txygxr0nxd53" path="res://addons/pixelfx/resources/preset.gd" id="1"]
+[ext_resource type="Script" uid="uid://ojrjofjby70i" path="res://addons/pixelfx/effects/weather/rain.gd" id="2"]
 
 [resource]
 script = ExtResource("1")

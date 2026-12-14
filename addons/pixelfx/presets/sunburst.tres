@@ -1,6 +1,8 @@
-[gd_resource type="Resource" script_class="PixelFXPreset" load_steps=3 format=3]
-[ext_resource type="Script" path="res://addons/pixelfx/resources/preset.gd" id="1"]
-[ext_resource type="Script" path="res://addons/pixelfx/effects/sunburst.gd" id="2"]
+[gd_resource type="Resource" script_class="PixelFXPreset" format=3 uid="uid://dfwdjbapsya6d"]
+
+[ext_resource type="Script" uid="uid://txygxr0nxd53" path="res://addons/pixelfx/resources/preset.gd" id="1"]
+[ext_resource type="Script" uid="uid://kny0be6t3x40" path="res://addons/pixelfx/effects/sunburst.gd" id="2"]
+
 [resource]
 script = ExtResource("1")
 display_name = "Sunburst"

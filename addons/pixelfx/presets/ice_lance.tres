@@ -1,6 +1,8 @@
-[gd_resource type="Resource" script_class="PixelFXPreset" load_steps=3 format=3]
-[ext_resource type="Script" path="res://addons/pixelfx/resources/preset.gd" id="1"]
-[ext_resource type="Script" path="res://addons/pixelfx/effects/ice_lance.gd" id="2"]
+[gd_resource type="Resource" script_class="PixelFXPreset" format=3 uid="uid://d18riotmx34bt"]
+
+[ext_resource type="Script" uid="uid://txygxr0nxd53" path="res://addons/pixelfx/resources/preset.gd" id="1"]
+[ext_resource type="Script" uid="uid://bxbiyu75t1hi1" path="res://addons/pixelfx/effects/ice_lance.gd" id="2"]
+
 [resource]
 script = ExtResource("1")
 display_name = "Ice lance"

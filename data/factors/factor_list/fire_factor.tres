@@ -8,6 +8,5 @@ script = ExtResource("1_nh08v")
 id = 1
 name = "火因子"
 texture = ExtResource("2_dd2u2")
-count = 3
 description = "测试显示"
 metadata/_custom_type_script = "uid://gwv330n37ya1"

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="PixelFXPreset" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="PixelFXPreset" format=3 uid="uid://cg2socdoi4y1l"]
 
-[ext_resource type="Script" path="res://addons/pixelfx/resources/preset.gd" id="1"]
-[ext_resource type="Script" path="res://addons/pixelfx/effects/moves/earth_stomp.gd" id="2"]
+[ext_resource type="Script" uid="uid://txygxr0nxd53" path="res://addons/pixelfx/resources/preset.gd" id="1"]
+[ext_resource type="Script" uid="uid://ci8s1twtegk2s" path="res://addons/pixelfx/effects/moves/earth_stomp.gd" id="2"]
 
 [resource]
 script = ExtResource("1")

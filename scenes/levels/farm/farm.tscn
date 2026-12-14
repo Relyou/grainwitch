@@ -11,7 +11,6 @@
 [ext_resource type="TileSet" uid="uid://u3fqjfh8gc8m" path="res://scenes/levels/terrain/lava_1.tres" id="7_rdugr"]
 [ext_resource type="TileSet" uid="uid://cylskhvrrcl0v" path="res://scenes/levels/terrain/lava_2.tres" id="8_yp5e8"]
 [ext_resource type="TileSet" uid="uid://clov5gsfvny0q" path="res://scenes/levels/terrain/lava_3.tres" id="9_8fihv"]
-[ext_resource type="PackedScene" uid="uid://5qw5i4gggesj" path="res://scripts/utils/bag_ui.tscn" id="12_yp5e8"]
 
 [node name="Farm" type="Node2D" unique_id=908577025]
 y_sort_enabled = true
@@ -80,7 +79,3 @@ metadata/_custom_type_script = "uid://cjk8nronimk5r"
 [node name="player" parent="." unique_id=1276235960 node_paths=PackedStringArray("terrain") instance=ExtResource("1_pwklu")]
 z_index = 6
 terrain = NodePath("../TerrainManager")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1420642525]
-
-[node name="bag_ui" parent="CanvasLayer" unique_id=1437049700 instance=ExtResource("12_yp5e8")]

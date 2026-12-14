@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="PixelFXPreset" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="PixelFXPreset" format=3 uid="uid://b6bxsi4u1uofi"]
 
-[ext_resource type="Script" path="res://addons/pixelfx/resources/preset.gd" id="1"]
-[ext_resource type="Script" path="res://addons/pixelfx/effects/shadow/life_steal.gd" id="2"]
+[ext_resource type="Script" uid="uid://txygxr0nxd53" path="res://addons/pixelfx/resources/preset.gd" id="1"]
+[ext_resource type="Script" uid="uid://b8w22owf34iiy" path="res://addons/pixelfx/effects/shadow/life_steal.gd" id="2"]
 
 [resource]
 script = ExtResource("1")
