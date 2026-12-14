@@ -14,6 +14,7 @@ var day: int = 1
 # 优先级表
 var _handlers: Array = []  # [{priority, fn}]
 
+# 日更新事项注册
 func register_day_handler(fn: Callable, priority: int = 50):
 	_handlers.append({"priority": priority, "fn": fn})
 	_handlers.sort_custom(func(a, b): return a["priority"] < b["priority"])

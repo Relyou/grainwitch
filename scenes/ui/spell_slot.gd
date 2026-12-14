@@ -7,6 +7,8 @@ extends Control
 
 func _ready() -> void:
 	# test初始化
+	for i in range(spell_data.cur_max_level):
+		description.text += spell_data.description_by_level[i] + '\n'
 	description.visible = false
 	
 	# TextureButton 初始化

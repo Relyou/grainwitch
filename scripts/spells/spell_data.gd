@@ -15,9 +15,16 @@ extends Resource
 @export var icon: Texture2D
 @export var frame_offset := Vector2(-50, 0)        ## 对齐偏移
 
-@export_group("玩法")
-@export var element := "fire"          ## 对应 TerrainTable 的法术系
+@export var description_lv1: String = "火球术lv1"
+@export var description_lv2: String = "火球术lv2"
+@export var description_lv3: String = "火球术lv3"
+var description_by_level: Array:
+	get:
+		return [description_lv1, description_lv2, description_lv3]
 
+@export_group("玩法")
+@export var element := "fire"          # 对应 TerrainTable 的法术系
+@export var cur_max_level: int = 3     # 当前解锁的最高法术等级
 
 @export var cast_time := 0.15
 @export var damage := 15
