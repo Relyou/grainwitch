@@ -13,6 +13,7 @@ func slot_item_update():
 	if !slot or !slot.item: # 没有格子或者格子物品不存在，直接返回
 		return
 	
+	# 有物品时显示纹理
 	item_texture.visible = true
 	item_texture.texture = slot.item.texture
 	

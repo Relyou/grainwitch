@@ -10,8 +10,8 @@ extends Control
 # 预加载 slot_item 场景
 @onready var slot_item_scene := preload("res://scripts/utils/slot_item.tscn")
 
-# 当前鼠标选中的物品
-var mouse_item: SlotItem = null
+
+var mouse_item: SlotItem = null # 当前鼠标抓取选中的物品
 
 func _ready() -> void:
 	connect_signal()
@@ -27,20 +27,28 @@ func connect_signal():
 		slot_button.mouse_button_left_press.connect(mouse_left_slot_button)
 		slot_button.mouse_button_right_press.connect(mouse_right_slot_button)
 	
-func mouse_left_slot_button(slot_button: SlotItem):
+func mouse_left_slot_button(slot_button: SlotButton):
 	print("test")
-	if slot_button and mouse_item:
+	
+	# 1:点击格子是空的，且鼠标有抓取物品，此时应该全部放入
+	if slot_button.is_empty() and mouse_item:
 		pass
-	else:
+	# 2：点击格子有物品，且鼠标没有抓取物品，此时应该抓取
+	elif !slot_button.is_empty() and !mouse_item:
+		print("d")
 		take_item_from_slot(slot_button)
 
-func mouse_right_slot_button(slot_button: SlotItem):
+func mouse_right_slot_button(slot_button: SlotButton):
 	pass
 
+#func open_bag(player_inventory: Inventory):
+#	set_player_inventory()
+
 # 从格子抓取物品
-func take_item_from_slot(slot_button: SlotItem):
-	mouse_item = slot_button
+func take_item_from_slot(slot_button: SlotButton):
+	mouse_item = slot_button.take_item()
 	add_child(mouse_item)
+	item_fellow_mouse()
 
 func bag_update():
 	
@@ -75,3 +83,15 @@ func bag_update():
 		one_slot_item.slot = inventory_slots
 		
 		one_slot_item.slot_item_update()
+
+# 物品跟随鼠标函数
+func item_fellow_mouse() -> void:
+	# 没有鼠标抓取物品直接返回
+	if !mouse_item:
+		return
+		
+	# 物体跟随鼠标
+	mouse_item.global_position = get_global_mouse_position() + Vector2(40, 40)
+	
+func _input(_event: InputEvent) -> void:
+	item_fellow_mouse()

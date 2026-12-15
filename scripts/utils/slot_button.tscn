@@ -14,6 +14,7 @@ offset_right = -1089.0
 offset_bottom = -585.0
 grow_horizontal = 2
 grow_vertical = 2
+button_mask = 3
 script = ExtResource("1_i02cw")
 
 [node name="SlotBackground" type="ColorRect" parent="." unique_id=949664673]
