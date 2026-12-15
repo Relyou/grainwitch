@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://di103c2qrp32y"]
+
+[ext_resource type="Script" uid="uid://xskhlk4hxw43" path="res://game/crop/crop.gd" id="1_au48d"]
+[ext_resource type="Texture2D" uid="uid://dk5jqgggkenai" path="res://game/crop/pic/ice_wheat.png" id="2_fs32w"]
+
+[node name="Crop" type="Node2D" unique_id=2066215622]
+script = ExtResource("1_au48d")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=98197912]
+texture = ExtResource("2_fs32w")
+offset = Vector2(0, -6)
+hframes = 5
+frame = 4

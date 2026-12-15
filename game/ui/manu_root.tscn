@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://kx7l422uqn4"]
+
+[ext_resource type="PackedScene" uid="uid://5qw5i4gggesj" path="res://game/ui/bag/bag_ui.tscn" id="1_0lrda"]
+[ext_resource type="Script" uid="uid://bpiqkfp4d63ha" path="res://game/ui/manu_root.gd" id="1_kw5dq"]
+[ext_resource type="PackedScene" uid="uid://csmkjsfylapfx" path="res://game/ui/spell_tree.tscn" id="3_3knus"]
+
+[node name="ManuRoot" type="CanvasLayer" unique_id=777096628]
+script = ExtResource("1_kw5dq")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=920876660]
+self_modulate = Color(1, 1, 1, 0.105882354)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TabBar" type="HBoxContainer" parent="." unique_id=958311991]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PanelHost" type="Control" parent="." unique_id=108747825]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bag_ui" parent="PanelHost" unique_id=1437049700 instance=ExtResource("1_0lrda")]
+layout_mode = 1
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="SpellTree" parent="PanelHost" unique_id=2046097898 instance=ExtResource("3_3knus")]
+layout_mode = 1

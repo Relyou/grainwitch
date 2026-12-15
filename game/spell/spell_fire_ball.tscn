@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://ppb3j75m8n8o"]
+
+[ext_resource type="Script" uid="uid://b88pbb3agb2g5" path="res://game/spell/spell_fire_ball.gd" id="1_ihjw3"]
+[ext_resource type="SpriteFrames" uid="uid://baiv7ceheabay" path="res://game/spell/spell_sprite/fire_ball_front.tres" id="2_3bevd"]
+[ext_resource type="SpriteFrames" uid="uid://dvsmxma0c25ah" path="res://game/spell/spell_sprite/none_back.tres" id="2_dlr5w"]
+
+[sub_resource type="Animation" id="Animation_dlr5w"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Front:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"fire_ball"]
+}
+
+[sub_resource type="Animation" id="Animation_5aunr"]
+resource_name = "fire_ball"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Front:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"fire_ball"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r05gx"]
+_data = {
+&"RESET": SubResource("Animation_dlr5w"),
+&"fire_ball": SubResource("Animation_5aunr")
+}
+
+[node name="SpellFireBall" type="Node2D" unique_id=792507219]
+script = ExtResource("1_ihjw3")
+
+[node name="Back" type="AnimatedSprite2D" parent="." unique_id=1869355578]
+sprite_frames = ExtResource("2_dlr5w")
+
+[node name="Front" type="AnimatedSprite2D" parent="." unique_id=451260138]
+position = Vector2(-50, 0)
+sprite_frames = ExtResource("2_3bevd")
+animation = &"fire_ball"
+autoplay = "fire_ball"
+frame_progress = 0.35710174
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1211630753]
+libraries/ = SubResource("AnimationLibrary_r05gx")

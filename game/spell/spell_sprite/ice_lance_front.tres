@@ -1,0 +1,81 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dsuw07n25ncf"]
+
+[ext_resource type="Texture2D" uid="uid://y1f8hwkfeuvd" path="res://game/spell/pic/ice_lance_front.png" id="1_g773m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k6m58"]
+atlas = ExtResource("1_g773m")
+region = Rect2(0, 0, 240, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85dyn"]
+atlas = ExtResource("1_g773m")
+region = Rect2(240, 0, 240, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4kcp8"]
+atlas = ExtResource("1_g773m")
+region = Rect2(480, 0, 240, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uy551"]
+atlas = ExtResource("1_g773m")
+region = Rect2(720, 0, 240, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uyiji"]
+atlas = ExtResource("1_g773m")
+region = Rect2(960, 0, 240, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2qus3"]
+atlas = ExtResource("1_g773m")
+region = Rect2(1200, 0, 240, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k63wr"]
+atlas = ExtResource("1_g773m")
+region = Rect2(1440, 0, 240, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u8vfk"]
+atlas = ExtResource("1_g773m")
+region = Rect2(1680, 0, 240, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dt10j"]
+atlas = ExtResource("1_g773m")
+region = Rect2(1920, 0, 240, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yame0"]
+atlas = ExtResource("1_g773m")
+region = Rect2(2160, 0, 240, 112)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k6m58")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85dyn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4kcp8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uy551")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uyiji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2qus3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k63wr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u8vfk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dt10j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yame0")
+}],
+"loop": 1,
+"name": &"ice_lance",
+"speed": 10.0
+}]

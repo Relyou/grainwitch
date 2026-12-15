@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://23gmps5101mn"]
+
+[ext_resource type="Script" uid="uid://bae6fghkp3a0a" path="res://game/factor/factor.gd" id="1_8m5ef"]
+[ext_resource type="Texture2D" uid="uid://rxll8ii0inc6" path="res://game/factor/pic/fire_factor.png" id="2_6awum"]
+
+[node name="Factor" type="Node2D" unique_id=446503599]
+z_index = 50
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_8m5ef")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2031641556]
+texture = ExtResource("2_6awum")
+
+[node name="Trail" type="Line2D" parent="." unique_id=1384615505]
+top_level = true
+z_index = 49
+width = 2.0
