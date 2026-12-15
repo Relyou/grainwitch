@@ -2,17 +2,51 @@ extends Node
 
 const CROP: PackedScene = preload("uid://di103c2qrp32y")
 @onready var terrain_manager: Node = $"../TerrainManager"
+static var _noise: FastNoiseLite
+var _t: float = 0.0
 
 func _ready() -> void :
 	GameClock.register_day_handler(on_day_update, 15)
 	plant()
 
+func _process(delta: float) -> void:
+	_t += delta
+	crop_update()
+
+func crop_update() -> void:
+	for crop in get_children():
+		crop._on_wind_update(value_at(crop.cell_pos, _t))
+
+static func _ensure_noise() -> void:
+	if _noise != null:
+		return
+	_noise = FastNoiseLite.new()
+	_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	_noise.frequency = 0.25
+	_noise.fractal_octaves = 2
+
+static func value_at(cell: Vector2i, t: float) -> int:
+	_ensure_noise()
+	var p := Vector2(cell)
+
+	# ① 主波：斜向传播的大浪
+	var w := sin(p.x * 0.25 + p.y * 0.12 + t * 0.2)
+
+	# ② 阵风包络：让整片时强时弱
+	w *= 0.7 + 0.3 * sin(p.x * 0.07 + p.y * 0.05 + t * 0.35)
+
+	# ③ 空间噪声：打破正弦的规律感，随时间漂移
+	w += _noise.get_noise_2d(p.x + t * 1.2, p.y) * 0.15
+
+	return clampi(roundi(w * 1.0), -2, 2)
+
+
 func plant() -> void:
 	
-	for i in range(6, 10):
-		for j in range(3, 6):
+	for i in range(3, 40):
+		for j in range(2, 20):
 			var crop_scene = CROP.instantiate()
-			crop_scene.setup(terrain_manager.cell_to_world(Vector2i(i, j)))
+			crop_scene.setup(terrain_manager.cell_to_world(Vector2i(i, j)), Vector2(i, j))
 			add_child(crop_scene)
 
 # 更新子节点，即所有作物
