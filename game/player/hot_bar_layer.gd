@@ -1,5 +1,8 @@
 extends CanvasLayer
 
+# ====== 说明 ======
+# 当前选中快捷栏采用改背景颜色的方式，还比较粗糙，之后改
+# ==================
 const debug: bool = false
 @onready var h_box_container: HBoxContainer = $HotBar/HBoxContainer
 
@@ -16,14 +19,17 @@ var max_raws: int:
 		return PlayerStats.max_raws
 # 当前快捷栏使用第几行
 var cur_raw: int = 0
+# 当前快捷栏使用该行第几格（0~9）
+var cur_slot_button: int = 0
 
 func _ready() -> void:
 	connect_signal()    # 连接信号
 	setup_slot_button() # 传递给快捷栏序号
+	hotbar_slot_button[cur_slot_button].change_background(Color(1,0,0,1))
 
 func connect_signal():
 	for _slot_button in hotbar_slot_button:
-		#_slot_button.mouse_button_left_press.connect(mouse_left_click)
+		_slot_button.mouse_button_left_press.connect(mouse_left_click)
 		#_slot_button.mouse_button_right_press.connect(mouse_right_click)
 		#_slot_button.mouse_wheel_up.connect(mouse_wheel_up)
 		#_slot_button.mouse_wheel_down.connect(mouse_wheel_down)
@@ -47,3 +53,21 @@ func _hotbar_update():
 		
 	if debug:
 		print("bag_ui: 快捷栏更新完成")
+	
+func mouse_left_click(_index):
+	print("点击，", _index % 10)
+	hotbar_slot_button[cur_slot_button].change_background(Color(0,1,0,1))
+	cur_slot_button = _index % 10
+	hotbar_slot_button[cur_slot_button].change_background(Color(1,0,0,1))
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		match event.button_index:
+			MOUSE_BUTTON_WHEEL_UP:
+				hotbar_slot_button[cur_slot_button].change_background(Color(0,1,0,1))
+				cur_slot_button = (cur_slot_button + 9) % 10
+				hotbar_slot_button[cur_slot_button].change_background(Color(1,0,0,1))
+			MOUSE_BUTTON_WHEEL_DOWN:
+				hotbar_slot_button[cur_slot_button].change_background(Color(0,1,0,1))
+				cur_slot_button = (cur_slot_button + 1) % 10
+				hotbar_slot_button[cur_slot_button].change_background(Color(1,0,0,1))

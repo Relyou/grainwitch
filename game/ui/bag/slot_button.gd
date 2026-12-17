@@ -37,6 +37,10 @@ func _ready() -> void:
 # 判断格子是否为空
 func is_empty(): 
 	return !slot_view
+
+# 改变背景颜色
+func change_background(_color: Color):
+	slot_background.color =  _color
 # ===================
 
 # ====== 状态类 ======
