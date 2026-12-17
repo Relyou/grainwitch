@@ -9,7 +9,7 @@ signal inventory_update
 @export var slots: Array[Slot]
 
 # ====== 仓储存取 ======
-# 取物
+# 取物, 返回成功取的
 func take_slot(_index: int, _count: int = -1) -> Slot:
 	if _index < 0 or _index >= slots.size():
 		push_warning("inventory: 取物的范围出错")
@@ -32,7 +32,7 @@ func take_slot(_index: int, _count: int = -1) -> Slot:
 # 存物,返回值为该格子的多出物品
 ## 交换时，返回格子上原物品
 ## 添加时，返回null或超出堆叠上限的物品
-func put_slot(_index: int, _stack: Slot, _count:int = -1) -> Slot:
+func put_slot(_index: int, _stack: Slot) -> Slot:
 	if _index < 0 or _index >= slots.size():
 		push_warning("inventory: 取物的范围出错")
 		return null
@@ -43,7 +43,6 @@ func put_slot(_index: int, _stack: Slot, _count:int = -1) -> Slot:
 	if _old and _old.item.id == _stack.item.id:
 		
 		var _add_num = min(_old.item.max_stack - _old.count, _stack.count)
-		_add_num = min(_add_num, _count) if _count > 0 else _add_num
 		slots[_index].count += _add_num
 		_stack.count -= _add_num
 		if _stack.count == 0:

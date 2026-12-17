@@ -1,4 +1,8 @@
 extends Control
+# ====== 一些问题 ======
+# 目前采用的是每次鼠标相关输入后更新背包显示
+# 这样使得 inventory 发送的库存更新信号毫无用处
+# 先记下，之后决定改不改
 
 var debug: bool = true
 
@@ -33,8 +37,10 @@ func connect_signal():
 	for _slot_button in bag_slot_button:
 		_slot_button.mouse_button_left_press.connect(mouse_left_click)
 		_slot_button.mouse_button_right_press.connect(mouse_right_click)
-		#_slot_button.mouse_wheel_up.connect(mouse_wheel_up_slot_button)
-		#_slot_button.mouse_wheel_down.connect(mouse_wheel_down_slot_button)
+		_slot_button.mouse_wheel_up.connect(mouse_wheel_up)
+		_slot_button.mouse_wheel_down.connect(mouse_wheel_down)
+		
+	# 暂时没用到
 	#player_inventory.inventory_update.connect(_on_player_inventory_update)
 
 # 初始化背包格子
@@ -103,83 +109,51 @@ func mouse_right_click(_index: int):
 	_bag_update()
 	return
 
-"""
 func mouse_wheel_up(_index: int):
-	# 鼠标为空，向上无用
 	if held == null:
-		pass
-	# 鼠标不为空且格子空或
-	else:
-		held = player_inventory.put_slot(_index, held, 1)
+		return
+	var _slot := player_inventory.slots[_index]
+	# 目标有不同类物品,不交换
+	if _slot != null and _slot.item != null and _slot.item.id != held.item.id:
+		return
+
+	# 构造一个 count=1 的 Slot，复用 add_slot
+	var _one := Slot.new()
+	_one.item = held.item
+	_one.count = 1
+	var _left := player_inventory.put_slot(_index, _one)
+
+	if _left == null:          # 放成功了
+		held.count -= 1
+		if held.count <= 0:
+			held = null
+
 	_mouse_update_preview()
 	_bag_update()
 	return
-"""
-#func mouse_wheel_down(_index: int):
-	
-"""
-func mouse_wheel_up_slot_button(slot_button: SlotButton):
-	# 鼠标空
-	if !mouse_slot_view:
-		return
-	# 如果鼠标取物和目标格子都有物品但是种类不同，直接跳过
-	if mouse_slot_view and slot_button and mouse_slot_view.slot.item.id != slot_button.slot_view.slot.item.id:
-		return
-	# 目标格子满了
-	if slot_button.slot_view.slot.count == slot_button.slot_view.slot.item.max_stack:
-		return
-	# 鼠标取物向格子传递
-	var _tmp_slot_view: SlotView = mouse_slot_view.duplicate()
-	_tmp_slot_view.slot.count -= 1
-	slot_button.add_slot_view(_tmp_slot_view)
-	#slot_button
 
-func mouse_wheel_down_slot_button(slot_button: SlotButton):
-	# 如果目标格子为空
-	if !slot_button or slot_button.slot_view.slot.count <= 0:
-		return
-	# 如果鼠标取物和目标格子都有物品但是种类不同，直接跳过
-	if mouse_slot_view and slot_button and mouse_slot_view.slot.item.id != slot_button.slot_view.slot.item.id:
-		return
-	# 鼠标取满了
-	if mouse_slot_view.slot.count == mouse_slot_view.slot.item.max_stack:
+func mouse_wheel_down(_index: int):
+	var _slot := player_inventory.slots[_index]
+	# 目标格子为空
+	if _slot == null:
 		return 
-	# 格子向鼠标传递
-	var _tmp_slot_view: SlotView = slot_button.take_slot_view(1)
-	if !mouse_slot_view:
-		mouse_slot_view = _tmp_slot_view
+	# 鼠标持有且和格子物品种类不同
+	if held and held.item.id != _slot.item.id:
+		return 
+	# 鼠标持有且到达上限
+	if held != null and held.count >= held.item.max_stack:
+		return
+	
+	 # 构造一个 count=1 的 Slot，复用 add_slot
+	var _one := player_inventory.take_slot(_index, 1)
+	
+	if _one == null:   # 取失败了
+		return
+	if held == null:
+		held = _one
 	else:
-		mouse_slot_view.slot.count += 1
+		held.count += 1
 
-func _on_player_inventory_update() ->void :
-	bag_update()
-# ==================
-
-# ====== 工具类 ======
-func _copy_mouse_slot_view() -> SlotView:
-	var _tmp_slot_view: SlotView = mouse_slot_view.duplicate()
-	_tmp_slot_view.slot = mouse_slot_view.slot.duplicate()
-	return _tmp_slot_view
-
-#func open_bag(player_inventory: Inventory):
-#	set_player_inventory()
-
-func close_bag():
-	pass
-
-# 从格子抓取物品 taked_num__ 为取的数量，负数表示全取
-func take_item_from_slot(slot_button: SlotButton, _taked_num: int):
-	# 先更改显示
-	mouse_slot_view = slot_button.take_slot_view(-1)
-	add_child(mouse_slot_view)
-	item_fellow_mouse()
-
-
-
-
-#func open_bag(player_inventory: Inventory):
-#	set_player_inventory(player_inventory)
-#	show()
-
-
-"""
+	_mouse_update_preview()
+	_bag_update()
+	return
