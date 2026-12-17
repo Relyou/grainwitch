@@ -20,6 +20,10 @@ var factor_count: Dictionary[String, int] = { # 角色持有因子计数
 } 
 # ======================
 
+# ====== 背包类 ======
+var player_inventory: Inventory = preload("uid://b83638uqir3nv")
+# ===================
+
 
 func _ready() -> void:
 	# 向天数更新系统提交玩家状态优先级

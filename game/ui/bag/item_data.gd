@@ -1,7 +1,7 @@
 # item_data.gd
-extends Resource
 
 class_name ItemData
+extends Resource
 
 @export var id: int # 物品唯一编号
 @export var name: String # 物品命名

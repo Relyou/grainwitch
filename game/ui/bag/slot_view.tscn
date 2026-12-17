@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://bdcjsqwfviupk"]
 
-[ext_resource type="Script" uid="uid://sohgkg06au20" path="res://game/ui/bag/slot_item.gd" id="1_l4ghp"]
+[ext_resource type="Script" uid="uid://sohgkg06au20" path="res://game/ui/bag/slot_view.gd" id="1_ui40a"]
 
-[node name="slot_item" type="Control" unique_id=1046861592]
+[node name="slot_view" type="Control" unique_id=1046861592]
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
-script = ExtResource("1_l4ghp")
+script = ExtResource("1_ui40a")
 
 [node name="ItemTexture" type="TextureRect" parent="." unique_id=792031916]
 layout_mode = 1

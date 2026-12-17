@@ -30,15 +30,15 @@ static func value_at(cell: Vector2i, t: float) -> int:
 	var p := Vector2(cell)
 
 	# ① 主波：斜向传播的大浪
-	var w := sin(p.x * 0.25 + p.y * 0.12 + t * 0.2)
+	var w := sin(p.x * 0.25 + p.y * 0.12 + t * 1.8)
 
 	# ② 阵风包络：让整片时强时弱
 	w *= 0.7 + 0.3 * sin(p.x * 0.07 + p.y * 0.05 + t * 0.35)
 
-	# ③ 空间噪声：打破正弦的规律感，随时间漂移
-	w += _noise.get_noise_2d(p.x + t * 1.2, p.y) * 0.15
+	# ③ 空间噪声：打破正弦的规律感，但往"漂移"
+	w += _noise.get_noise_2d(p.x + t * 1.2, p.y) * 0.45
 
-	return clampi(roundi(w * 1.0), -2, 2)
+	return clampi(roundi(w * 2.0), -2, 2)
 
 
 func plant() -> void:

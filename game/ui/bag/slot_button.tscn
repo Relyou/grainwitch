@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bp0sq68cd23o2"]
 
 [ext_resource type="Script" uid="uid://ctx6873rse00j" path="res://game/ui/bag/slot_button.gd" id="1_i02cw"]
+[ext_resource type="PackedScene" uid="uid://bdcjsqwfviupk" path="res://game/ui/bag/slot_view.tscn" id="2_7ivms"]
 
 [node name="SlotButton" type="Button" unique_id=504341964]
 self_modulate = Color(1, 1, 1, 0)
@@ -35,3 +36,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
+
+[node name="slot_view" parent="SlotBackground/CenterContainer" unique_id=1046861592 instance=ExtResource("2_7ivms")]
+layout_mode = 2
