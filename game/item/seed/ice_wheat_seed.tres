@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://x0wyhd5lrdxr"]
+
+[ext_resource type="Script" uid="uid://dgku5vx64s6g5" path="res://game/item/item_data.gd" id="1_hxfrr"]
+[ext_resource type="Texture2D" uid="uid://cqfjvukuumf0h" path="res://game/item/seed/ice_wheat_seed.png" id="2_js0q4"]
+
+[resource]
+script = ExtResource("1_hxfrr")
+id = 1
+name = "冰麦"
+texture = ExtResource("2_js0q4")
+description = "冰麦的描述"
+metadata/_custom_type_script = "uid://dgku5vx64s6g5"

@@ -2,13 +2,13 @@
 ## 作物管理脚本
 extends Node2D
 
+const debug: bool = false
+
+# ====== 作物状态 ======
 @export var crop_data: CropData = preload("uid://b8r1yutbjai4")
 @onready var sprite: Sprite2D = $Sprite
-
-var debug: bool = true
 var cell_pos: Vector2i = Vector2i.ZERO # 地块坐标
 var base_sprite: int = 2 # 当前阶段基础帧
-# ====== 作物状态 ======
 var growth_day: int = 0        # 生长天数
 var cur_growth_stage: int = 0  # 当前生长阶段
 var growth_stage: int:         # 当前生长阶段
@@ -16,7 +16,11 @@ var growth_stage: int:         # 当前生长阶段
 		return _get_growth_stage()
 # =====================
 
-
+# ====== 作物产出 ======
+# 基础产出，由 crop_data 决定 
+var harvest_item: ItemData = crop_data.harvest_item
+var harvest_count : int = crop_data.harvest_count
+# =====================
 
 func _ready() -> void:
 	# sprite 相关
@@ -27,11 +31,15 @@ func _ready() -> void:
 	sprite.frame = 2
 	sprite.offset = crop_data.texture_offset
 	_validate_frames()
+	
+	# 设置位置
+	z_index = position.y
 
 	
 func _process(_delta: float) -> void:
 	pass
 
+# ====== 工具类 ======
 # 获取当前生长阶段
 func _get_growth_stage() -> int:
 	while(cur_growth_stage + 1 < crop_data.max_growth_stage and growth_day >= crop_data.growth_stage_num[cur_growth_stage + 1]):
@@ -50,7 +58,9 @@ func _validate_frames() -> void:
 	if tex == null:
 		push_error("作物缺少贴图")
 		return
-		
+# ====================
+
+# ====== 状态类 ======
 # 日期更新
 func on_day_update(_day: int) -> void:
 	# 先判断作物能否正常生长，(这里先当作一定成功，之后改）
@@ -67,3 +77,21 @@ func _on_wind_update(wind_offset__: int) -> void:
 		push_error("风强度出错")
 		return
 	sprite.frame = base_sprite + wind_offset__
+# ====================
+
+# ====== 产出 ======
+# 判断是否成熟
+func _is_mature() -> bool:
+	return  growth_stage == crop_data.max_growth_stage - 1 
+
+# 收获函数
+func harvest() -> void:
+	if not _is_mature():
+		return
+	# 生成一个 Slot 塞进背包
+	var s := Slot.new()
+	s.item = crop_data.harvest_item
+	s.count = crop_data.harvest_count
+	PlayerStats.player_inventory.add_slot(s)
+	queue_free()
+# ==================

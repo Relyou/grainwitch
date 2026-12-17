@@ -8,6 +8,6 @@ script = ExtResource("1_au48d")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=98197912]
 texture = ExtResource("2_fs32w")
-offset = Vector2(0, -6)
+offset = Vector2(0, -12)
 hframes = 5
 vframes = 5

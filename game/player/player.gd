@@ -16,6 +16,8 @@ func _ready() -> void:
 		
 	# 加入输入组，方便之后屏蔽
 	add_to_group(&"player_input")
+	
 
 func _process(_delta: float) -> void:
 	PlayerStats.player_pos = global_position
+	z_index = position.y

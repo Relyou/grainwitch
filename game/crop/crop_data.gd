@@ -12,3 +12,7 @@ var max_growth_stage: int: # 总共生长阶段：
 @export_group("显示")
 @export var texture: Texture = preload("uid://dk5jqgggkenai")
 @export var texture_offset: Vector2 = Vector2(8, -3)         # 图像偏移(相对格子左上点)
+
+@export_group("产出")
+@export var harvest_item: ItemData = null
+@export var harvest_count : int = 1

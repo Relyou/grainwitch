@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://bp0sq68cd23o2" path="res://game/ui/bag/slot_button.tscn" id="2_sv115"]
 
 [node name="bag_ui" type="Control" unique_id=1437049700]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

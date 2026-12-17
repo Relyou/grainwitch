@@ -22,6 +22,8 @@ func _ready() -> void:
 # 更新图像显示
 func show_slot(_slot: Slot) -> void:
 	if _slot == null or _slot.item == null:
+		if debug:
+			print("slot_view: 插槽为空或物品为空")
 		visible = false
 		return
 	visible = true

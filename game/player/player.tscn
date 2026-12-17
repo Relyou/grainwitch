@@ -20,6 +20,8 @@
 [ext_resource type="Texture2D" uid="uid://dt1r78gttm8wa" path="res://game/player/pic/move_up_left.png" id="12_0w3ce"]
 [ext_resource type="Script" uid="uid://cfrod5atf4ebu" path="res://game/player/spell_manager.gd" id="12_inh5e"]
 [ext_resource type="Texture2D" uid="uid://bm0dq3kdh4d06" path="res://game/player/pic/move_up_right.png" id="13_ffoq6"]
+[ext_resource type="PackedScene" uid="uid://bp0sq68cd23o2" path="res://game/ui/bag/slot_button.tscn" id="21_088ty"]
+[ext_resource type="Script" uid="uid://y8ywpy0dlqil" path="res://game/player/hot_bar_layer.gd" id="21_epc1c"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_inh5e"]
 atlas = ExtResource("1_8bj4u")
@@ -1119,18 +1121,22 @@ size = Vector2(12, 36)
 script = ExtResource("1_hcvpp")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=960248228]
-zoom = Vector2(2, 2)
+offset = Vector2(0, -20)
+zoom = Vector2(3, 3)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=46829892]
+position = Vector2(0, -2)
 sprite_frames = SubResource("SpriteFrames_fuonm")
 animation = &"idle"
 autoplay = "idle"
+offset = Vector2(0, -20)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=484567749]
 libraries/ = SubResource("AnimationLibrary_8nxx3")
 autoplay = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2084514395]
+position = Vector2(0, -20)
 shape = SubResource("RectangleShape2D_fuonm")
 
 [node name="StateMachine" type="Node" parent="." unique_id=644857235 node_paths=PackedStringArray("initial_state")]
@@ -1155,6 +1161,7 @@ script = ExtResource("9_2fkr5")
 script = ExtResource("11_te2rl")
 
 [node name="SpellManager" type="Node2D" parent="." unique_id=1829373464]
+position = Vector2(0, -20)
 script = ExtResource("12_inh5e")
 
 [node name="BackBar" type="ProgressBar" parent="SpellManager" unique_id=2020867619]
@@ -1166,6 +1173,7 @@ offset_bottom = 16.0
 value = 20.0
 fill_mode = 3
 show_percentage = false
+metadata/_edit_use_anchors_ = true
 
 [node name="FrontBar" type="ProgressBar" parent="SpellManager" unique_id=668971368]
 self_modulate = Color(1, 0, 0, 1)
@@ -1176,3 +1184,66 @@ offset_bottom = 16.0
 value = 10.0
 fill_mode = 3
 show_percentage = false
+metadata/_edit_use_anchors_ = true
+
+[node name="Node" type="Node" parent="." unique_id=273252461]
+
+[node name="HotBarLayer" type="CanvasLayer" parent="." unique_id=678601383]
+layer = 10
+script = ExtResource("21_epc1c")
+
+[node name="HotBar" type="Control" parent="HotBarLayer" unique_id=552578966]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HotBarLayer/HotBar" unique_id=841369827]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -488.0
+offset_top = -6.0
+offset_right = 260.0
+offset_bottom = 58.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="SlotButton" parent="HotBarLayer/HotBar/HBoxContainer" unique_id=504341964 instance=ExtResource("21_088ty")]
+layout_mode = 2
+
+[node name="SlotButton2" parent="HotBarLayer/HotBar/HBoxContainer" unique_id=1354996011 instance=ExtResource("21_088ty")]
+layout_mode = 2
+
+[node name="SlotButton3" parent="HotBarLayer/HotBar/HBoxContainer" unique_id=1141621701 instance=ExtResource("21_088ty")]
+layout_mode = 2
+
+[node name="SlotButton4" parent="HotBarLayer/HotBar/HBoxContainer" unique_id=2034878155 instance=ExtResource("21_088ty")]
+layout_mode = 2
+
+[node name="SlotButton5" parent="HotBarLayer/HotBar/HBoxContainer" unique_id=1250397103 instance=ExtResource("21_088ty")]
+layout_mode = 2
+
+[node name="SlotButton6" parent="HotBarLayer/HotBar/HBoxContainer" unique_id=1516557956 instance=ExtResource("21_088ty")]
+layout_mode = 2
+
+[node name="SlotButton7" parent="HotBarLayer/HotBar/HBoxContainer" unique_id=1256675796 instance=ExtResource("21_088ty")]
+layout_mode = 2
+
+[node name="SlotButton8" parent="HotBarLayer/HotBar/HBoxContainer" unique_id=1696612227 instance=ExtResource("21_088ty")]
+layout_mode = 2
+
+[node name="SlotButton9" parent="HotBarLayer/HotBar/HBoxContainer" unique_id=1577783233 instance=ExtResource("21_088ty")]
+layout_mode = 2
+
+[node name="SlotButton10" parent="HotBarLayer/HotBar/HBoxContainer" unique_id=1513166404 instance=ExtResource("21_088ty")]
+layout_mode = 2
