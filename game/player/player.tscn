@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://bm0dq3kdh4d06" path="res://game/player/pic/move_up_right.png" id="13_ffoq6"]
 [ext_resource type="PackedScene" uid="uid://bp0sq68cd23o2" path="res://game/ui/bag/slot_button.tscn" id="21_088ty"]
 [ext_resource type="Script" uid="uid://y8ywpy0dlqil" path="res://game/player/hot_bar_layer.gd" id="21_epc1c"]
+[ext_resource type="Script" uid="uid://b7xjaopovtibi" path="res://game/player/item_use_controller.gd" id="21_kjljb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_inh5e"]
 atlas = ExtResource("1_8bj4u")
@@ -1185,7 +1186,10 @@ fill_mode = 3
 show_percentage = false
 metadata/_edit_use_anchors_ = true
 
-[node name="Node" type="Node" parent="." unique_id=273252461]
+[node name="ItemUseController" type="Node2D" parent="." unique_id=2051137508]
+z_index = 4010
+z_as_relative = false
+script = ExtResource("21_kjljb")
 
 [node name="HotBarLayer" type="CanvasLayer" parent="." unique_id=678601383]
 layer = 10

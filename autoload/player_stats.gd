@@ -23,6 +23,7 @@ var factor_count: Dictionary[String, int] = { # 角色持有因子计数
 # ====== 背包类 ======
 var max_rows: int = 4 # 解锁的最大行数
 var player_inventory: Inventory = preload("uid://b83638uqir3nv")
+var select_slot: Slot = null # 当前选中的物品
 # ===================
 
 

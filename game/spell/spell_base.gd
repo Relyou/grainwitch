@@ -27,7 +27,7 @@ func _ready() -> void:
 		push_error("未指定法术")
 	
 	# 设置俩序列动画z_index
-	front.z_index = 1
+	front.z_index = 3001
 	back.z_index = -1
 	
 	# 前后景偏移
