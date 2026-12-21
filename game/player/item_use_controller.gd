@@ -13,6 +13,14 @@ var crop_container: Node:
 		return _crop_container
 var _crop_container: Node = null
 
+# 场景地块管理节点
+var terrain_manager: Node:
+	get:
+		if _terrain_manager == null or not is_instance_valid(_terrain_manager):
+			_terrain_manager = get_tree().get_first_node_in_group(&"terrain_manager")
+		return _terrain_manager
+var _terrain_manager: Node = null
+
 # 当前所持物品的index：
 var select_index: int:
 	get:
@@ -40,10 +48,7 @@ func _input(_event: InputEvent) -> void:
 func _is_seed_action() -> void:
 	if select_slot == null or select_slot.item.plant_crop == null:
 		return
-
-	if debug:
-		print("开始执行种子逻辑")
-		
+	
 	if !_can_plant():
 		_unable_to_use()
 		return
@@ -66,19 +71,28 @@ func _is_seed_action() -> void:
 
 # 判断是否能种植
 func _can_plant() -> bool:
+	var _cell = FarmManager.world_to_cell(get_global_mouse_position())	
+	
 	# 1: 已有作物返回
-	var _cell = FarmManager.world_to_cell(get_global_mouse_position())
 	if _cell in crop_container.crop_array.keys():
+		if debug:
+			print("item_use_controller: 目标地块已有作物种植")
 		return false
+	
 	# 2: 地块不允许，
-	#var _one_terrain: （待补充） 
+	var _one_terrain: = FarmManager.get_terrain(_cell)
+	if _one_terrain not in select_slot.item.allowed_terrain:
+		if debug:
+			print("item_use_controller: 目标地块无法种植该作物")
+		return false
+	
 	# 3: 在角色附近可种植范围内
 	
 	# 4：在边界内
 		
 	return true
 
-# 种植函数，调用 crop_container 中plant函数实现
+## 种植函数，调用 crop_container 中plant函数实现
 func _on_crop_plant(_global_pos: Vector2) -> void:
 	if !select_slot or !select_slot.item.plant_crop:
 		return
@@ -86,13 +100,13 @@ func _on_crop_plant(_global_pos: Vector2) -> void:
 # =================
 
 # ====== 状态更新 ======
-# 所持物品跟随鼠标
+## 所持物品跟随鼠标
 func _item_fellow_mouse():
 	if select_slot_view == null:
 		return
 	select_slot_view.global_position = get_global_mouse_position() + Vector2(10, 10)
 
-# 更新所持物品
+## 更新所持物品显示
 func _mouse_update_preview() -> void:
 	# 物品实例为空，把显示也清空
 	if select_slot == null:
@@ -108,12 +122,12 @@ func _mouse_update_preview() -> void:
 	select_slot_view.show_slot(select_slot)
 	select_slot_view.global_position = get_global_mouse_position() + Vector2(10, 10)
 
-# 可以使用
+## 可以使用时，显示的变化
 func _able_to_use() -> void:
 	if select_slot_view:
 		select_slot_view.modulate = Color(1, 1, 1, 1)
 
-# 无法使用，虚化
+## 无法使用时，显示的变化：如虚化
 func _unable_to_use() -> void:
 	if(select_slot_view):
 		select_slot_view.modulate = Color(1, 1, 1, 0.4)

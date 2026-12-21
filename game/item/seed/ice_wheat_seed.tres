@@ -11,4 +11,5 @@ name = "冰麦"
 texture = ExtResource("2_js0q4")
 description = "冰麦的描述"
 plant_crop = ExtResource("1_kh6h6")
+allowed_terrain = ["wasteland", "grassland"]
 metadata/_custom_type_script = "uid://dgku5vx64s6g5"

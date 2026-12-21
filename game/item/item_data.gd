@@ -11,5 +11,5 @@ extends Resource
 @export var description: String = "" # 物品描述
 
 @export_group("种子组")
-@export var plant_crop: CropData = null   # 对应的作物数据
-@export var allowed_terrain: Array        # 允许种植的地块类型
+@export var plant_crop: CropData = null ## 物品为种子时对应的作物数据，非种子为 null
+@export var allowed_terrain: Array = TerrainTypes.ALL   ## 允许种植的地块类型

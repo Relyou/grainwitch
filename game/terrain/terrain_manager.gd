@@ -3,11 +3,12 @@
 ## 需要注意的是以下地块必须挂载在当前脚本之下
 extends Node
 
-# 地块种类表
-var terrain_type_array: Dictionary[String,TileMapDual] 
+## 地块种类表，仅存储地块种类，不存储当前地块状态
+var terrain_type_array: Dictionary[String,TileMapDual]
+
 # 地块 tilemap 引用
-@onready var waste_land: TileMapDual = $WasteLand # 荒地
-@onready var grass_land: TileMapDual = $GrassLand # 草甸
+@onready var waste_land: TileMapDual = $WasteLand ## 荒地
+@onready var grass_land: TileMapDual = $GrassLand ## 草甸
 @onready var lava_1: TileMapDual = $Lava1
 @onready var lava_2: TileMapDual = $Lava2
 @onready var lava_3: TileMapDual = $Lava3
@@ -16,20 +17,26 @@ var terrain_type_array: Dictionary[String,TileMapDual]
 
 
 # ====== 私有变量 ======
-# 地块表
+## 地块表，数据与 FarmManager 中 terrain_array 一致
 var terrain_array:
 	get:
 		return FarmManager.terrain_array
 
 
 @export var map_id: StringName                      # 地图 id，注册用
-@export var LUBOUNDARY: Vector2i = Vector2i(0, 0)   # 地块左上边界
-@export var RDBOUNDARY: Vector2i = Vector2i(100, 100) # 地块右下边界
 
-
+		
 # ====== 常量 ======
 const DEBUG_TERRAIN := false          # DEBUG模式开关
-const DEFAULT_TERRAIN := "wasteland"     # 荒地：绝大多数格子的默认值
+# 场景左上边界，只读
+var LUBOUNDARY: Vector2:
+	get:
+		return FarmManager.LUBOUNDARY
+## 场景右下边界，只读
+var RDBOUNDARY: Vector2: 
+	get:
+		return FarmManager.RDBOUNDARY
+		
 const NEIGHBORS_8 := [
 	Vector2i(-1,-1), Vector2i(0,-1), Vector2i(1,-1),
 	Vector2i(-1, 0),                 Vector2i(1, 0),
@@ -43,6 +50,7 @@ const INTERIOR_PROB := 0.002   # 内部格极小概率（防止整片永不变�
 
 
 func _ready() -> void:
+	add_to_group(&"terrain_manager")
 	# @onready 要在ready前才初始化完成，所以赋值必须在ready
 	
 	terrain_type_array = {
@@ -87,12 +95,6 @@ func build_terrain_array() -> void:
 func _unregister() -> void:
 	FarmManager.unregister_grid("farm", _on_day_advanced)
 
-# 判断坐标在区域内
-func in_bounds(coords: Vector2i) -> bool:
-	if LUBOUNDARY.x <= coords.x && coords.x <= RDBOUNDARY.x \
-		&& LUBOUNDARY.y <= coords.y && coords.y <= RDBOUNDARY.y :
-		return true
-	return false
 
 # 遍历所有地块
 func all_cells() -> Array[Vector2i]:
@@ -110,19 +112,20 @@ func all_cells() -> Array[Vector2i]:
 # ====== 地块相关逻辑 ======
 # 从坐标获取地块
 func get_terrain(coords: Vector2i) -> String:
-	if not in_bounds(coords):
+	if not FarmManager.in_bounds(coords):
 		push_warning("当前查询地址超出范围！！！")
-		return terrain_array.get(coords, DEFAULT_TERRAIN)
+		return terrain_array.get(coords, FarmManager.DEFAULT_TERRAIN)
 		
-	var terrain_type = terrain_array.get(coords, DEFAULT_TERRAIN)
+	var terrain_type = terrain_array.get(coords, FarmManager.DEFAULT_TERRAIN)
 	# print("已成功获取坐标", coords, "处的地块类型为：", terrain_type)
 	return terrain_type
-	
-# 根据坐标设置地块
+
+## 根据坐标获取地块在FarmManager
+## 根据坐标设置地块
 func set_terrain(coords:Vector2i, type: String = 'wasteland') -> void:
 	# 1.先判断是否能设置
 	## 判断区域合适
-	if not in_bounds(coords):
+	if not FarmManager.in_bounds(coords):
 		return
 	
 	# 2.判断没变化就跳过
@@ -146,7 +149,7 @@ func set_terrain(coords:Vector2i, type: String = 'wasteland') -> void:
 
 # 对某一格施加魔法
 func apply_magic(cell: Vector2i, element: String, level: int) -> void:
-	if not in_bounds(cell):
+	if not FarmManager.in_bounds(cell):
 		return
 	var cur := get_terrain(cell)
 	var nxt := TerrainTable.resolve(cur, element, level)
@@ -170,7 +173,7 @@ func _count_edge(coords: Vector2i, cur: String) -> int:
 	var cnt :int = 0 
 	for offset in NEIGHBORS_8:
 		var corrds_offset: Vector2i = coords + offset
-		if not in_bounds(corrds_offset):
+		if not FarmManager.in_bounds(corrds_offset):
 			continue
 		if get_terrain(corrds_offset) != cur:
 			cnt += 1
