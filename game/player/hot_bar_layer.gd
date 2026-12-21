@@ -27,6 +27,12 @@ var max_raws: int:
 var cur_raw: int = 0
 # 当前快捷栏使用该行第几格（0~9）
 var cur_slot_button: int = 0 
+# 当前选中物品的index
+var select_index: int:
+	get:
+		return PlayerStats.select_index
+	set(_v):
+		PlayerStats.select_index = _v
 # 当前选中的物品，本脚本动态赋值
 var select_slot: Slot:
 	get:
@@ -50,6 +56,7 @@ func connect_signal():
 		#_slot_button.mouse_wheel_up.connect(mouse_wheel_up)
 		#_slot_button.mouse_wheel_down.connect(mouse_wheel_down)
 		pass
+	PlayerStats.player_inventory.inventory_update.connect(_on_inventory_update)
 	# 暂时没用到
 	#player_inventory.inventory_update.connect(_on_player_inventory_update)
 
@@ -57,6 +64,10 @@ func connect_signal():
 func setup_slot_button() -> void:
 	for i in range(hotbar_slot_button.size()):
 		hotbar_slot_button[i].setup(cur_raw * 10 + i)
+	_hotbar_update()
+
+# 角色仓储更新
+func _on_inventory_update():
 	_hotbar_update()
 
 # 快捷栏更新，只读数据
@@ -72,7 +83,7 @@ func _hotbar_update():
 
 # 保持 PlayerStates 中 select_slot 更新
 func _update_select_slot() -> void:
-	select_slot = player_inventory.slots[cur_raw * 10 + cur_slot_button]
+	select_index = cur_raw * 10 + cur_slot_button
 
 func mouse_left_click(_index):
 	print("点击，", _index % 10)

@@ -263,7 +263,7 @@ test_day_advance={
 "script": null
 )]
 }
-spell={
+mouse_right_click={
 "deadzone": 0.2,
 "events": [Object(InputEventMouseButton,
 "resource_local_to_scene": false,

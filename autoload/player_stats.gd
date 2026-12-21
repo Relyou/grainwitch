@@ -9,6 +9,7 @@ var debug: bool = false
 var mana_max: int = 100
 var mana: int =100
 var player_pos :Vector2 = Vector2.ZERO
+var is_holding_staff: bool = false
 # ========================
 
 # ====== 因子类变量 ======
@@ -23,7 +24,10 @@ var factor_count: Dictionary[String, int] = { # 角色持有因子计数
 # ====== 背包类 ======
 var max_rows: int = 4 # 解锁的最大行数
 var player_inventory: Inventory = preload("uid://b83638uqir3nv")
-var select_slot: Slot = null # 当前选中的物品
+var select_index: int = 0
+var select_slot: Slot:
+	get:
+		return player_inventory.slots[select_index]
 # ===================
 
 

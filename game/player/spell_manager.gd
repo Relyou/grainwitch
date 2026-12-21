@@ -62,18 +62,18 @@ func _process(delta: float) -> void:
 		SpellWheel.close()
 		
 	# 右键按下：开始施法充能
-	if Input.is_action_just_pressed("spell"):
+	if Input.is_action_just_pressed("mouse_right_click"):
 		if debug:
 			print("开始吟唱")
 		is_spelling = true
 		SpellWheel.open()
 	
 	# 右键按住：施法充能中
-	if Input.is_action_pressed("spell"):
+	if Input.is_action_pressed("mouse_right_click"):
 		mana_charge = min(mana_charge + delta * mana_charge_speed, mana_charge_max)
 	
 	# 右键松开：释放法术
-	if Input.is_action_just_released("spell"):
+	if Input.is_action_just_released("mouse_right_click"):
 		if debug:
 			print("开始释放法术")
 		

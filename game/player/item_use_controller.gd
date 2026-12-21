@@ -1,7 +1,7 @@
 # item_use_controller.gd
 extends Node2D
 
-const debug := true
+const debug := false
 
 const SLOT_VIEW_SCENE: PackedScene = preload("uid://bdcjsqwfviupk")
 const CROP_SCENE = preload("uid://di103c2qrp32y") # 基础作物场景
@@ -13,6 +13,10 @@ var crop_container: Node:
 		return _crop_container
 var _crop_container: Node = null
 
+# 当前所持物品的index：
+var select_index: int:
+	get:
+		return PlayerStats.select_index
 # 当前所持物品
 var select_slot: Slot:
 	get:
@@ -39,9 +43,19 @@ func _is_seed_action() -> void:
 
 	if debug:
 		print("开始执行种子逻辑")
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
-		print("种下")
+	if Input.is_action_just_pressed("mouse_right_click"):
+		#### 检查能不能种
+		# 种植逻辑
 		_on_crop_plant(get_global_mouse_position())
+		
+		# 更新仓储
+		var _index = PlayerStats.player_inventory.slots.find(select_slot)
+		if _index < 0:
+			return
+		PlayerStats.player_inventory.take_slot(_index, 1)
+		
+		# 更新鼠标显示
+		_mouse_update_preview()
 
 # 种植下去
 func _on_crop_plant(_global_pos: Vector2) -> void:
@@ -58,11 +72,13 @@ func _item_fellow_mouse():
 
 # 更新所持物品
 func _mouse_update_preview() -> void:
+	# 物品实例为空，把显示也清空
 	if select_slot == null:
 		if select_slot_view:
 			select_slot_view.queue_free()
-		select_slot_view= null
+		select_slot_view = null
 		return
+	# 物品实例不为空，显示节点为空，创建新的显示节点
 	if select_slot_view == null:
 		select_slot_view = SLOT_VIEW_SCENE.instantiate()
 		select_slot_view.scale = Vector2(0.3, 0.3)
@@ -78,5 +94,5 @@ func _able_to_use() -> void:
 # 无法使用，虚化
 func _unable_to_use() -> void:
 	if(select_slot_view):
-		select_slot_view.color.alpha = 0.6
+		select_slot_view.color.alpha = 0.4
 # =====================

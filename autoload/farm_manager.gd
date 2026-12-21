@@ -9,8 +9,7 @@ var _weather_element: String = "restore"
 var _grids: Dictionary[StringName, Callable] = {}
 # 地块表
 var terrain_array: Dictionary[Vector2i, String] = {}
-	
-var terrain_width: int = 16
+
 
 func _ready() -> void:
 	# 10 = 世界模拟层
