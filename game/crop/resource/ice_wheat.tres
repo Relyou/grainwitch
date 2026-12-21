@@ -1,11 +1,19 @@
 [gd_resource type="Resource" script_class="CropData" format=3 uid="uid://b8r1yutbjai4"]
 
-[ext_resource type="Resource" uid="uid://x0wyhd5lrdxr" path="res://game/item/seed/ice_wheat_seed.tres" id="1_5kn5b"]
+[ext_resource type="Script" uid="uid://dgku5vx64s6g5" path="res://game/item/item_data.gd" id="1_5kn5b"]
 [ext_resource type="Script" uid="uid://6jiej0mnqeul" path="res://game/crop/crop_data.gd" id="1_45601"]
+[ext_resource type="Texture2D" uid="uid://cqfjvukuumf0h" path="res://game/item/seed/ice_wheat_seed.png" id="2_8mb3u"]
 [ext_resource type="Texture2D" uid="uid://dk5jqgggkenai" path="res://game/crop/pic/ice_wheat.png" id="2_s47qw"]
+
+[sub_resource type="Resource" id="Resource_oqyb1"]
+script = ExtResource("1_5kn5b")
+name = "111"
+texture = ExtResource("2_8mb3u")
+description = "22"
+metadata/_custom_type_script = "uid://dgku5vx64s6g5"
 
 [resource]
 script = ExtResource("1_45601")
 texture_offset = Vector2(0, -12)
-harvest_item = ExtResource("1_5kn5b")
+harvest_item = SubResource("Resource_oqyb1")
 metadata/_custom_type_script = "uid://6jiej0mnqeul"

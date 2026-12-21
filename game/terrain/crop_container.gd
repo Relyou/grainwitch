@@ -5,7 +5,14 @@ const CROP: PackedScene = preload("uid://di103c2qrp32y")
 static var _noise: FastNoiseLite
 var _t: float = 0.0
 
+# 种子数据，仅供测试，测完删掉
+const ICE_WHEAT_SEED = preload("uid://x0wyhd5lrdxr")
+
+# 作物网格数组
+var crop_array: Array[Array]
+
 func _ready() -> void :
+	add_to_group(&"crop_container")
 	GameClock.register_day_handler(on_day_update, 15)
 	plant()
 
@@ -17,6 +24,7 @@ func crop_update() -> void:
 	for crop in get_children():
 		crop._on_wind_update(value_at(crop.cell_pos, _t))
 
+# 产生风吹拂噪声
 static func _ensure_noise() -> void:
 	if _noise != null:
 		return
@@ -25,6 +33,7 @@ static func _ensure_noise() -> void:
 	_noise.frequency = 0.25
 	_noise.fractal_octaves = 2
 
+# 获取风噪声在对应位置的值
 static func value_at(cell: Vector2i, t: float) -> int:
 	_ensure_noise()
 	var p := Vector2(cell)
@@ -43,10 +52,10 @@ static func value_at(cell: Vector2i, t: float) -> int:
 
 func plant() -> void:
 	
-	for i in range(3, 40):
-		for j in range(2, 20):
+	for i in range(1, 40):
+		for j in range(1, 20):
 			var crop_scene = CROP.instantiate()
-			crop_scene.setup(terrain_manager.cell_to_world(Vector2i(i, j)), Vector2(i, j))
+			crop_scene.setup(FarmManager.cell_to_world(Vector2i(i, j)), ICE_WHEAT_SEED.plant_crop)
 			add_child(crop_scene)
 
 # 更新子节点，即所有作物

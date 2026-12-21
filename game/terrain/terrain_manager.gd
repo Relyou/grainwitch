@@ -17,7 +17,9 @@ var terrain_type_array: Dictionary[String,TileMapDual]
 
 # ====== 私有变量 ======
 # 地块表
-var _terrain_array: Dictionary[Vector2i, String] = {}
+var terrain_array:
+	get:
+		return FarmManager.terrain_array
 
 
 @export var map_id: StringName                      # 地图 id，注册用
@@ -58,6 +60,9 @@ func _ready() -> void:
 	# 注册区域
 	FarmManager.register_grid(map_id, _on_day_advanced)
 	
+	# 注册一个地块，方便计算坐标
+	FarmManager.register_grid_layer(waste_land)
+	
 	# 退出绑定
 	tree_exiting.connect(_unregister)
 
@@ -67,15 +72,15 @@ func _process(_delta: float) -> void:
 	
 # 根据预设的获取terrain_array
 func build_terrain_array() -> void:
-	_terrain_array.clear()
+	terrain_array.clear()
 	for terrain_id in terrain_type_array:
 		var layer: TileMapDual = terrain_type_array[terrain_id]
 		for cell: Vector2i in layer.get_used_cells():
-			if _terrain_array.has(cell):
+			if terrain_array.has(cell):
 				push_warning("格子 %s 同时存在于地形 %d 和 %d" % [
-					cell, _terrain_array[cell], terrain_id])
-			_terrain_array[cell] = terrain_id
-	print("初始化完成，共 %d 格" % _terrain_array.size())
+					cell, terrain_array[cell], terrain_id])
+			terrain_array[cell] = terrain_id
+	print("初始化完成，共 %d 格" % terrain_array.size())
 
 
 # ====== 工具函数 =======
@@ -99,15 +104,7 @@ func all_cells() -> Array[Vector2i]:
 
 # 世界坐标和格子坐标互相转换的函数放 FarmManager 里去了
 
-# 世界坐标 → 格子坐标
-func world_to_cell(world_pos: Vector2) -> Vector2i:
-	var layer: TileMapDual = terrain_type_array.values()[0]
-	return layer.local_to_map(layer.to_local(world_pos))
-		
-# 格子坐标 → 世界坐标（格子中心）
-func cell_to_world(cell: Vector2i) -> Vector2:
-	var layer: TileMapDual = terrain_type_array.values()[0]
-	return layer.to_global(layer.map_to_local(cell))
+
 # ======================
 
 # ====== 地块相关逻辑 ======
@@ -115,9 +112,9 @@ func cell_to_world(cell: Vector2i) -> Vector2:
 func get_terrain(coords: Vector2i) -> String:
 	if not in_bounds(coords):
 		push_warning("当前查询地址超出范围！！！")
-		return _terrain_array.get(coords, DEFAULT_TERRAIN)
+		return terrain_array.get(coords, DEFAULT_TERRAIN)
 		
-	var terrain_type = _terrain_array.get(coords, DEFAULT_TERRAIN)
+	var terrain_type = terrain_array.get(coords, DEFAULT_TERRAIN)
 	# print("已成功获取坐标", coords, "处的地块类型为：", terrain_type)
 	return terrain_type
 	
@@ -139,7 +136,7 @@ func set_terrain(coords:Vector2i, type: String = 'wasteland') -> void:
 		terrain_type_array[old].erase_cell(coords)
 		
 	# 4.更新字典
-	_terrain_array[coords] = type
+	terrain_array[coords] = type
 	
 	# 5.无该地块种类就跳过，注意fallback
 	if terrain_type_array.has(type):

@@ -11,5 +11,4 @@ extends Resource
 @export var description: String = "" # 物品描述
 
 @export_group("种子组")
-@export var plant_crop: PackedScene = null
-var CROP_SCENE = preload("uid://di103c2qrp32y") # 作物场景
+@export var plant_crop: CropData = null

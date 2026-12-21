@@ -132,7 +132,7 @@ func _set_bar_max_value(new_max: int) -> void:
 func _on_spell_finished(global_pos: Vector2, spell_dic: Dictionary) -> void:
 	if terrain == null:
 		return 
-	var cur_pos: Vector2i = terrain.world_to_cell(global_pos)
+	var cur_pos: Vector2i = FarmManager.world_to_cell(global_pos)
 	terrain.apply_magic_boundary(cur_pos, spell_dic)
 
 # 法术释放逻辑

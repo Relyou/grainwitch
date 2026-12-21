@@ -12,7 +12,6 @@
 [ext_resource type="TileSet" uid="uid://cylskhvrrcl0v" path="res://game/terrain/resource/lava_2.tres" id="8_yp5e8"]
 [ext_resource type="TileSet" uid="uid://clov5gsfvny0q" path="res://game/terrain/resource/lava_3.tres" id="9_8fihv"]
 [ext_resource type="Script" uid="uid://ch25hmx8j7xad" path="res://game/terrain/crop_container.gd" id="12_8fihv"]
-[ext_resource type="PackedScene" uid="uid://di103c2qrp32y" path="res://game/crop/crop.tscn" id="12_yp5e8"]
 [ext_resource type="Script" uid="uid://d2f687ad7gvhi" path="res://game/world/farm/plant_preview.gd" id="14_3seh6"]
 
 [node name="Farm" type="Node2D" unique_id=908577025]
@@ -81,14 +80,11 @@ script = ExtResource("5_o0yj5")
 godot_4_3_compatibility = false
 metadata/_custom_type_script = "uid://cjk8nronimk5r"
 
-[node name="player" parent="." unique_id=1276235960 node_paths=PackedStringArray("terrain") instance=ExtResource("1_pwklu")]
+[node name="player" parent="." unique_id=1276235960 instance=ExtResource("1_pwklu")]
 z_as_relative = false
-terrain = NodePath("")
 
 [node name="CropContainer" type="Node" parent="." unique_id=1323476536]
 script = ExtResource("12_8fihv")
-
-[node name="Crop" parent="CropContainer" unique_id=2066215622 instance=ExtResource("12_yp5e8")]
 
 [node name="PlantPreview" type="Node2D" parent="." unique_id=1628384163]
 z_index = 90

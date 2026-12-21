@@ -5,7 +5,7 @@ extends Node2D
 const debug: bool = false
 
 # ====== 作物状态 ======
-@export var crop_data: CropData = preload("uid://b8r1yutbjai4")
+@export var crop_data: CropData
 @onready var sprite: Sprite2D = $Sprite
 var cell_pos: Vector2i = Vector2i.ZERO # 地块坐标
 var base_sprite: int = 2 # 当前阶段基础帧
@@ -18,11 +18,18 @@ var growth_stage: int:         # 当前生长阶段
 
 # ====== 作物产出 ======
 # 基础产出，由 crop_data 决定 
-var harvest_item: ItemData = crop_data.harvest_item
-var harvest_count : int = crop_data.harvest_count
+## 产出别的作物时
+var harvest_item: ItemData
+var harvest_count : int
 # =====================
 
 func _ready() -> void:
+	assert(crop_data != null, "crop.gd: 没有作物数据")
+
+	# 数据更新
+	harvest_item = crop_data.harvest_item
+	harvest_count = crop_data.harvest_count
+	
 	# sprite 相关
 	sprite.texture = crop_data.texture
 	sprite.hframes = crop_data.max_growth_stage
@@ -46,10 +53,12 @@ func _get_growth_stage() -> int:
 		cur_growth_stage += 1
 	return cur_growth_stage
 
-# 初始化设置: 给出坐标
-func setup(global_pos__: Vector2, cell_pos__: Vector2i):
-	position = global_pos__
-	cell_pos = cell_pos__
+# 初始化设置: 给出坐标，作物种类
+func setup(_global_pos: Vector2, _crop_data: CropData):
+	cell_pos = FarmManager.world_to_cell(_global_pos)
+	position = FarmManager.cell_to_world(cell_pos)
+
+	crop_data = _crop_data
 	growth_day = 0
 
 # 贴图有效性检验
