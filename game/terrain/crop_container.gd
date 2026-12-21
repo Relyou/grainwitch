@@ -1,20 +1,17 @@
 extends Node
 
-const CROP: PackedScene = preload("uid://di103c2qrp32y")
+const CROP_SCENE: PackedScene = preload("uid://di103c2qrp32y")
 @onready var terrain_manager: Node = $"../TerrainManager"
 static var _noise: FastNoiseLite
 var _t: float = 0.0
 
-# 种子数据，仅供测试，测完删掉
-const ICE_WHEAT_SEED = preload("uid://x0wyhd5lrdxr")
 
 # 作物网格数组
-var crop_array: Array[Array]
+var crop_array: Dictionary[Vector2i, CropData]
 
 func _ready() -> void :
 	add_to_group(&"crop_container")
 	GameClock.register_day_handler(on_day_update, 15)
-	plant()
 
 func _process(delta: float) -> void:
 	_t += delta
@@ -49,14 +46,25 @@ static func value_at(cell: Vector2i, t: float) -> int:
 
 	return clampi(roundi(w * 2.0), -2, 2)
 
-
-func plant() -> void:
+# 种植函数，输入global坐标和作物数据
+func plant(_global_pos: Vector2, _crop_data: CropData) -> void:
+	# 种植前已经确保了目标位置无作物，这里二次确认
+	var _cell: Vector2i = FarmManager.world_to_cell(_global_pos)
+	if crop_array.keys().find(_cell) >= 0:
+		return
 	
-	for i in range(1, 40):
-		for j in range(1, 20):
-			var crop_scene = CROP.instantiate()
-			crop_scene.setup(FarmManager.cell_to_world(Vector2i(i, j)), ICE_WHEAT_SEED.plant_crop)
-			add_child(crop_scene)
+	# 更新作物表
+	crop_array[_cell] = _crop_data
+	
+	# 种植挂载
+	var crop_scene = CROP_SCENE.instantiate()
+	crop_scene.setup(_global_pos, _crop_data)
+	add_child(crop_scene)
+
+# 去除作物函数，输入global坐标
+func erase_plant(_global_pos: Vector2):
+	var _cell = FarmManager.world_to_cell(_global_pos)
+	crop_array.erase(_cell)
 
 # 更新子节点，即所有作物
 func on_day_update(_day) -> void:

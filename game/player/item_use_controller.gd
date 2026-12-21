@@ -36,15 +36,22 @@ func _input(_event: InputEvent) -> void:
 	_item_fellow_mouse()
 
 
-
+# ====== 种植大类 ======
 func _is_seed_action() -> void:
 	if select_slot == null or select_slot.item.plant_crop == null:
 		return
 
 	if debug:
 		print("开始执行种子逻辑")
+		
+	if !_can_plant():
+		_unable_to_use()
+		return
+	# 更改显示
+	_able_to_use()
+	
 	if Input.is_action_just_pressed("mouse_right_click"):
-		#### 检查能不能种
+
 		# 种植逻辑
 		_on_crop_plant(get_global_mouse_position())
 		
@@ -57,11 +64,26 @@ func _is_seed_action() -> void:
 		# 更新鼠标显示
 		_mouse_update_preview()
 
-# 种植下去
+# 判断是否能种植
+func _can_plant() -> bool:
+	# 1: 已有作物返回
+	var _cell = FarmManager.world_to_cell(get_global_mouse_position())
+	if _cell in crop_container.crop_array.keys():
+		return false
+	# 2: 地块不允许，
+	#var _one_terrain: （待补充） 
+	# 3: 在角色附近可种植范围内
+	
+	# 4：在边界内
+		
+	return true
+
+# 种植函数，调用 crop_container 中plant函数实现
 func _on_crop_plant(_global_pos: Vector2) -> void:
-	var _crop_scene = CROP_SCENE.instantiate()
-	_crop_scene.setup(_global_pos, select_slot.item.plant_crop)
-	crop_container.add_child(_crop_scene)
+	if !select_slot or !select_slot.item.plant_crop:
+		return
+	crop_container.plant(_global_pos, select_slot.item.plant_crop)
+# =================
 
 # ====== 状态更新 ======
 # 所持物品跟随鼠标
@@ -89,10 +111,10 @@ func _mouse_update_preview() -> void:
 # 可以使用
 func _able_to_use() -> void:
 	if select_slot_view:
-		select_slot_view.color.alpha = 1
+		select_slot_view.modulate = Color(1, 1, 1, 1)
 
 # 无法使用，虚化
 func _unable_to_use() -> void:
 	if(select_slot_view):
-		select_slot_view.color.alpha = 0.4
+		select_slot_view.modulate = Color(1, 1, 1, 0.4)
 # =====================
