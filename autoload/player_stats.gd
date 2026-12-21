@@ -6,6 +6,7 @@ extends Node
 
 var debug: bool = false
 # ====== 角色状态变量 ======
+signal mana_changed(cur: int, max_value: int) ## 魔力值变化信号
 var mana_max: int = 100
 var mana: int =100
 var player_pos :Vector2 = Vector2.ZERO
@@ -27,6 +28,8 @@ var player_inventory: Inventory = preload("uid://b83638uqir3nv")
 var select_index: int = 0
 var select_slot: Slot:
 	get:
+		if select_index < 0 or select_index >= player_inventory.slots.size():
+			return null
 		return player_inventory.slots[select_index]
 # ===================
 
@@ -46,10 +49,12 @@ func change_mana(num: int) -> void:
 		dead_manager()
 	# 到顶则截断
 	mana = min(mana_max, mana + num)
+	mana_changed.emit(mana, mana_max)
 
 # 恢复魔力至满值
 func _refill_mana(_day: int):
 	mana = mana_max
+	mana_changed.emit(mana, mana_max)
 	
 # 死亡函数（当前为空）
 func dead_manager() -> void:

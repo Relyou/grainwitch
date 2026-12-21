@@ -14,11 +14,5 @@ func _ready() -> void:
 	else:
 		push_warning("未获取到 player 节点")
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
-	if Input.is_action_just_pressed("test1"):
-		plant_preview.appear()
-	if Input.is_action_just_pressed("test2"):
-		plant_preview.disappear()

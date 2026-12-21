@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://bp0sq68cd23o2" path="res://game/ui/bag/slot_button.tscn" id="21_088ty"]
 [ext_resource type="Script" uid="uid://y8ywpy0dlqil" path="res://game/player/hot_bar_layer.gd" id="21_epc1c"]
 [ext_resource type="Script" uid="uid://b7xjaopovtibi" path="res://game/player/item_use_controller.gd" id="21_kjljb"]
+[ext_resource type="Script" uid="uid://6wes66hpmkdf" path="res://game/player/mana_bar.gd" id="24_brh81"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_inh5e"]
 atlas = ExtResource("1_8bj4u")
@@ -1191,11 +1192,11 @@ z_index = 4010
 z_as_relative = false
 script = ExtResource("21_kjljb")
 
-[node name="HotBarLayer" type="CanvasLayer" parent="." unique_id=678601383]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=678601383]
 layer = 10
 script = ExtResource("21_epc1c")
 
-[node name="HotBar" type="Control" parent="HotBarLayer" unique_id=552578966]
+[node name="HotBar" type="Control" parent="HUD" unique_id=552578966]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -1205,7 +1206,7 @@ grow_vertical = 2
 size_flags_vertical = 0
 mouse_filter = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HotBarLayer/HotBar" unique_id=841369827]
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/HotBar" unique_id=841369827]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -1221,32 +1222,51 @@ mouse_filter = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="SlotButton" parent="HotBarLayer/HotBar/HBoxContainer" unique_id=504341964 instance=ExtResource("21_088ty")]
+[node name="SlotButton" parent="HUD/HotBar/HBoxContainer" unique_id=504341964 instance=ExtResource("21_088ty")]
 layout_mode = 2
 
-[node name="SlotButton2" parent="HotBarLayer/HotBar/HBoxContainer" unique_id=1354996011 instance=ExtResource("21_088ty")]
+[node name="SlotButton2" parent="HUD/HotBar/HBoxContainer" unique_id=1354996011 instance=ExtResource("21_088ty")]
 layout_mode = 2
 
-[node name="SlotButton3" parent="HotBarLayer/HotBar/HBoxContainer" unique_id=1141621701 instance=ExtResource("21_088ty")]
+[node name="SlotButton3" parent="HUD/HotBar/HBoxContainer" unique_id=1141621701 instance=ExtResource("21_088ty")]
 layout_mode = 2
 
-[node name="SlotButton4" parent="HotBarLayer/HotBar/HBoxContainer" unique_id=2034878155 instance=ExtResource("21_088ty")]
+[node name="SlotButton4" parent="HUD/HotBar/HBoxContainer" unique_id=2034878155 instance=ExtResource("21_088ty")]
 layout_mode = 2
 
-[node name="SlotButton5" parent="HotBarLayer/HotBar/HBoxContainer" unique_id=1250397103 instance=ExtResource("21_088ty")]
+[node name="SlotButton5" parent="HUD/HotBar/HBoxContainer" unique_id=1250397103 instance=ExtResource("21_088ty")]
 layout_mode = 2
 
-[node name="SlotButton6" parent="HotBarLayer/HotBar/HBoxContainer" unique_id=1516557956 instance=ExtResource("21_088ty")]
+[node name="SlotButton6" parent="HUD/HotBar/HBoxContainer" unique_id=1516557956 instance=ExtResource("21_088ty")]
 layout_mode = 2
 
-[node name="SlotButton7" parent="HotBarLayer/HotBar/HBoxContainer" unique_id=1256675796 instance=ExtResource("21_088ty")]
+[node name="SlotButton7" parent="HUD/HotBar/HBoxContainer" unique_id=1256675796 instance=ExtResource("21_088ty")]
 layout_mode = 2
 
-[node name="SlotButton8" parent="HotBarLayer/HotBar/HBoxContainer" unique_id=1696612227 instance=ExtResource("21_088ty")]
+[node name="SlotButton8" parent="HUD/HotBar/HBoxContainer" unique_id=1696612227 instance=ExtResource("21_088ty")]
 layout_mode = 2
 
-[node name="SlotButton9" parent="HotBarLayer/HotBar/HBoxContainer" unique_id=1577783233 instance=ExtResource("21_088ty")]
+[node name="SlotButton9" parent="HUD/HotBar/HBoxContainer" unique_id=1577783233 instance=ExtResource("21_088ty")]
 layout_mode = 2
 
-[node name="SlotButton10" parent="HotBarLayer/HotBar/HBoxContainer" unique_id=1513166404 instance=ExtResource("21_088ty")]
+[node name="SlotButton10" parent="HUD/HotBar/HBoxContainer" unique_id=1513166404 instance=ExtResource("21_088ty")]
 layout_mode = 2
+
+[node name="ManaBar" type="ProgressBar" parent="HUD" unique_id=2107764753]
+self_modulate = Color(0, 0, 1, 1)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -125.0
+offset_top = -352.0
+offset_right = -75.0
+offset_bottom = -52.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(1, 1)
+value = 60.0
+fill_mode = 3
+show_percentage = false
+script = ExtResource("24_brh81")

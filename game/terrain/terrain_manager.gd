@@ -3,6 +3,8 @@
 ## 需要注意的是以下地块必须挂载在当前脚本之下
 extends Node
 
+const dubug: bool = false
+
 ## 地块种类表，仅存储地块种类，不存储当前地块状态
 var terrain_type_array: Dictionary[String,TileMapDual]
 
@@ -27,7 +29,7 @@ var terrain_array:
 
 		
 # ====== 常量 ======
-const DEBUG_TERRAIN := false          # DEBUG模式开关
+
 # 场景左上边界，只读
 var LUBOUNDARY: Vector2:
 	get:
@@ -167,8 +169,7 @@ func apply_magic_boundary(cell: Vector2i, effect_dic: Dictionary) -> void:
 
 
 # ====== 地块更新逻辑 ======
-
-# 数周围不同格子个数，只读，不能改
+## 数周围不同格子个数，只读，不能改
 func _count_edge(coords: Vector2i, cur: String) -> int:
 	var cnt :int = 0 
 	for offset in NEIGHBORS_8:
@@ -208,5 +209,4 @@ func _on_day_advanced(_day: int, weather_element: String) -> void:
 	# 最后统一写入
 	for coords in pending:
 		set_terrain(coords, pending[coords])
-
 # ========================
