@@ -30,7 +30,9 @@ var mana_charge: float = 0.0                 # 充能法力值
 var mana_charge_max: float = 2000            # 所有可能法术中最高耗魔量，这里随便写了个大值
 var spell_level: int = 0                     # 施法等级，0~2
 var spell_type: int = 0                      # 施法种类
-var is_spelling: bool = false                # 正在施法
+var is_spelling: bool:                       # 正在施法
+	get: return PlayerStats.is_spelling
+	set(_v): PlayerStats.is_spelling = _v
 var mana_cost_by_level: Array = [10, 20, 40] # 三级施法强度表副本
 # 法术数据
 var spell_data: SpellData:
@@ -46,6 +48,9 @@ func _ready() -> void:
 	center = get_viewport_rect().size * 0.5
 
 func _process(delta: float) -> void:
+	# 没有选中法杖，直接返回
+	if !PlayerStats.is_holding_staff:
+		return
 	# 左键按下：选择法术
 	## 只有在施法状态且有施法轮盘时可选择
 	if is_spelling and Input.is_action_just_pressed("mouse_left_click"):

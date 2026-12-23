@@ -10,7 +10,11 @@ signal mana_changed(cur: int, max_value: int) ## 魔力值变化信号
 var mana_max: int = 100
 var mana: int =100
 var player_pos :Vector2 = Vector2.ZERO
-var is_holding_staff: bool = false
+var is_spelling: bool = false ## 正在施法
+var is_holding_staff: bool:
+	get:
+		if select_index == -1: return true
+		return false
 # ========================
 
 # ====== 因子类变量 ======
@@ -25,7 +29,7 @@ var factor_count: Dictionary[String, int] = { # 角色持有因子计数
 # ====== 背包类 ======
 var max_rows: int = 4 # 解锁的最大行数
 var player_inventory: Inventory = preload("uid://b83638uqir3nv")
-var select_index: int = 0
+var select_index: int = 0 ## =-1 表示持有法杖，0~9 正常持有物品
 var select_slot: Slot:
 	get:
 		if select_index < 0 or select_index >= player_inventory.slots.size():

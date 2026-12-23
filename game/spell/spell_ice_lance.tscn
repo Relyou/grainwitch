@@ -50,6 +50,8 @@ sprite_frames = ExtResource("2_dlr5w")
 position = Vector2(-50, 0)
 sprite_frames = ExtResource("3_jodd7")
 animation = &"ice_lance"
+autoplay = "ice_lance"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1211630753]
 libraries/ = SubResource("AnimationLibrary_r05gx")
+autoplay = &"ice_lance"

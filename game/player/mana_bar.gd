@@ -17,6 +17,7 @@ func _ready() -> void:
 	# 设置初始值
 	_on_mana_changed(mana, mana_max)
 
+## 更新魔力条显示
 func _on_mana_changed(cur: int, max_v: int) -> void:
 	max_value = max_v
 	value = cur

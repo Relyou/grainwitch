@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://c682jisovgs1i"]
+
+[ext_resource type="Script" uid="uid://tlj0c6x2r6go" path="res://game/ui/bag/staff_slot_button.gd" id="1_mrllg"]
+[ext_resource type="PackedScene" uid="uid://bdcjsqwfviupk" path="res://game/ui/bag/slot_view.tscn" id="2_la543"]
+
+[node name="SlotButton" type="Button" unique_id=504341964]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(96, 96)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 367.0
+offset_top = 199.0
+offset_right = -1457.0
+offset_bottom = -785.0
+grow_horizontal = 2
+grow_vertical = 2
+button_mask = 3
+script = ExtResource("1_mrllg")
+
+[node name="SlotBackground" type="ColorRect" parent="." unique_id=949664673]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.74509805, 1, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="SlotBackground" unique_id=1932785929]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.125
+anchor_top = 0.125
+anchor_right = 0.875
+anchor_bottom = 0.875
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="slot_view" parent="SlotBackground/CenterContainer" unique_id=1046861592 instance=ExtResource("2_la543")]
+layout_mode = 2

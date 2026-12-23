@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://caikkst6ha6os"]
+
+[ext_resource type="Script" uid="uid://dgku5vx64s6g5" path="res://game/item/item_data.gd" id="1_53vqi"]
+[ext_resource type="Texture2D" uid="uid://bchxrgkn44la5" path="res://game/item/magic_staff.png" id="2_pw0ob"]
+
+[resource]
+script = ExtResource("1_53vqi")
+name = "法杖"
+texture = ExtResource("2_pw0ob")
+max_stack = 1
+description = "法杖描述"
+allowed_terrain = []
+metadata/_custom_type_script = "uid://dgku5vx64s6g5"
